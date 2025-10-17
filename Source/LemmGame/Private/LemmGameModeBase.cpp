@@ -6,6 +6,8 @@
 #include "LemmPlayerController.h"
 #include "LemmPlayerState.h"
 
+#include UE_INLINE_GENERATED_CPP_BY_NAME(LemmGameModeBase)
+
 ALemmGameModeBase::ALemmGameModeBase()
 {
 	GameStateClass = ALemmGameStateBase::StaticClass();
