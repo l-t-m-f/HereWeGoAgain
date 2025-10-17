@@ -1,0 +1,23 @@
+﻿#pragma once
+
+#include "LemmMagicAffectable.generated.h"
+
+UINTERFACE(Blueprintable)
+class LEMMGAME_API ULemmMagicAffectable : public UInterface
+{
+	GENERATED_BODY()
+};
+
+class ILemmMagicAffectable
+{
+	GENERATED_BODY()
+
+public:
+	UFUNCTION(BlueprintNativeEvent, BlueprintCallable)
+	void
+	BeginReceiveMagic(AActor *InSource);
+
+	UFUNCTION(BlueprintNativeEvent, BlueprintCallable)
+	void
+	EndReceiveMagic();
+};

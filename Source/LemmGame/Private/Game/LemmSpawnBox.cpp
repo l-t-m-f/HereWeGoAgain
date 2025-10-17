@@ -19,11 +19,9 @@ ALemmSpawnBox::ALemmSpawnBox(): OwningPlayerID(0)
 void ALemmSpawnBox::BeginPlay()
 {
 	Super::BeginPlay();
-	
-	OnClicked.AddDynamic(this, &ALemmSpawnBox::RequestNewPawn);
 }
 
-void ALemmSpawnBox::RequestNewPawn(AActor* TouchedActor, FKey ButtonPressed)
+void ALemmSpawnBox::RequestNewPawn()
 {
 	FActorSpawnParameters SpawnParams= FActorSpawnParameters();
 	SpawnParams.SpawnCollisionHandlingOverride = ESpawnActorCollisionHandlingMethod::DontSpawnIfColliding;
@@ -33,4 +31,14 @@ void ALemmSpawnBox::RequestNewPawn(AActor* TouchedActor, FKey ButtonPressed)
 	{
 		UKismetSystemLibrary::PrintString(this, FString::Printf(TEXT("Spawn box received new pawn request!")), true, true, FLinearColor::Green, 3.5f, FName(__func__));
 	}
+}
+
+void ALemmSpawnBox::BeginReceiveMagic_Implementation(AActor* InSource)
+{
+	RequestNewPawn();
+}
+
+void ALemmSpawnBox::EndReceiveMagic_Implementation()
+{
+	
 }
