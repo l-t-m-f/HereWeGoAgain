@@ -7,4 +7,7 @@
 ALemmPlayerController::ALemmPlayerController()
 {
 	PlayerCameraManagerClass = ALemmPlayerCameraManager::StaticClass();
+	
+	SetShowMouseCursor(true);
+	bEnableClickEvents = true;
 }
