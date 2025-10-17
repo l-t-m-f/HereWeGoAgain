@@ -1,10 +1,10 @@
-﻿#include "LemmGameModeBase.h"
+﻿#include "Core/LemmGameModeBase.h"
 
-#include "LemmGameStateBase.h"
-#include "LemmHUD.h"
-#include "LemmNonePawn.h"
-#include "LemmPlayerController.h"
-#include "LemmPlayerState.h"
+#include "Core/LemmGameStateBase.h"
+#include "Core/LemmNonePawn.h"
+#include "Player/LemmPlayerController.h"
+#include "Player/LemmPlayerState.h"
+#include "UI/LemmHUD.h"
 
 #include UE_INLINE_GENERATED_CPP_BY_NAME(LemmGameModeBase)
 

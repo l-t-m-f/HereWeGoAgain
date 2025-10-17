@@ -1,7 +1,7 @@
-﻿#include "LemmSpawnBox.h"
+﻿#include "Game/LemmSpawnBox.h"
 
 #include "Kismet/GameplayStatics.h"
-#include "LemmCharacterBase.h"
+#include "Core/LemmCharacterBase.h"
 
 FName ALemmSpawnBox::StaticMeshName("Mesh");
 

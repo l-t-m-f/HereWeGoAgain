@@ -1,5 +1,6 @@
-﻿#include "LemmCharacterBase.h"
+﻿#include "Core/LemmCharacterBase.h"
 
+#include "AI/LemmAIController.h"
 #include "Components/ArrowComponent.h"
 #include "Components/CapsuleComponent.h"
 #include "GameFramework/CharacterMovementComponent.h"
@@ -23,4 +24,6 @@ ALemmCharacterBase::ALemmCharacterBase()
 	SuperCharacterMovement->bConstrainToPlane = true;
 	SuperCharacterMovement->SetPlaneConstraintNormal(FVector(1.f, 0.f, 0.f));
 
+	AutoPossessAI = EAutoPossessAI::PlacedInWorldOrSpawned;
+	AIControllerClass = ALemmAIController::StaticClass();
 }

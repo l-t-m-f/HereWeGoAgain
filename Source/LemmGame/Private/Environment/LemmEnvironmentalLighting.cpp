@@ -1,4 +1,4 @@
-﻿#include "LemmEnvironmentalLighting.h"
+﻿#include "Environment/LemmEnvironmentalLighting.h"
 
 #include "Components/DirectionalLightComponent.h"
 #include "Components/ExponentialHeightFogComponent.h"
