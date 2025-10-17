@@ -1,7 +1,7 @@
 ﻿#include "Core/LemmGameModeBase.h"
 
 #include "Core/LemmGameStateBase.h"
-#include "Core/LemmNonePawn.h"
+#include "Player/LemmPlayerAvatar.h"
 #include "Player/LemmPlayerController.h"
 #include "Player/LemmPlayerState.h"
 #include "UI/LemmHUD.h"
@@ -12,7 +12,7 @@ ALemmGameModeBase::ALemmGameModeBase()
 {
 	GameStateClass = ALemmGameStateBase::StaticClass();
 	PlayerControllerClass = ALemmPlayerController::StaticClass();
-	DefaultPawnClass = ALemmNonePawn::StaticClass();
+	DefaultPawnClass = ALemmPlayerAvatar::StaticClass();
 	PlayerStateClass = ALemmPlayerState::StaticClass();
 	HUDClass = ALemmHUD::StaticClass();
 }
