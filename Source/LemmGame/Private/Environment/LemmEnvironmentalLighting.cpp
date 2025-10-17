@@ -18,14 +18,25 @@ ALemmEnvironmentalLighting::ALemmEnvironmentalLighting()
 {
 	SceneComponent = CreateDefaultSubobject<USceneComponent>(TEXT("Root"));
 	SetRootComponent(SceneComponent);
+	SceneComponent->SetMobility(EComponentMobility::Stationary);
+	
 	DirectionalLightComponent = CreateDefaultSubobject<UDirectionalLightComponent>(DirectionalLightName);
 	DirectionalLightComponent->SetupAttachment(GetRootComponent());
+	DirectionalLightComponent->SetMobility(EComponentMobility::Stationary);
+	
 	SkyLightComponent = CreateDefaultSubobject<USkyLightComponent>(SkyLightName);
 	SkyLightComponent->SetupAttachment(GetRootComponent());
+	SkyLightComponent->SetMobility(EComponentMobility::Stationary);
+	
 	SkyAtmosphereComponent = CreateDefaultSubobject<USkyAtmosphereComponent>(SkyAtmosphereName);
 	SkyAtmosphereComponent->SetupAttachment(GetRootComponent());
+	SkyAtmosphereComponent->SetMobility(EComponentMobility::Stationary);
+	
 	ExponentialHeightFogComponent = CreateDefaultSubobject<UExponentialHeightFogComponent>(ExponentialHeightFogName);
 	ExponentialHeightFogComponent->SetupAttachment(GetRootComponent());
+	ExponentialHeightFogComponent->SetMobility(EComponentMobility::Stationary);
+	
 	VolumetricCloudComponent = CreateDefaultSubobject<UVolumetricCloudComponent>(VolumetricCloudName);
 	VolumetricCloudComponent->SetupAttachment(GetRootComponent());
+	VolumetricCloudComponent->SetMobility(EComponentMobility::Stationary);
 }

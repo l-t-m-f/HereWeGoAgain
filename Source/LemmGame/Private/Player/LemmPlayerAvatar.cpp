@@ -19,7 +19,7 @@ FName		 ALemmPlayerAvatar::SpringArmName("CameraBoom");
 FName		 ALemmPlayerAvatar::CameraName("GameCam");
 FName		 ALemmPlayerAvatar::StaticMeshName("DebugMesh");
 
-const TCHAR* ALemmPlayerAvatar::DebugMeshName(TEXT("/Script/Engine.StaticMesh'/Engine/BasicShapes/Cube.Cube'"));
+const TCHAR* ALemmPlayerAvatar::DebugMeshRef(TEXT("/Script/Engine.StaticMesh'/Engine/BasicShapes/Cube.Cube'"));
 
 ALemmPlayerAvatar::ALemmPlayerAvatar()
 {
@@ -44,7 +44,7 @@ ALemmPlayerAvatar::ALemmPlayerAvatar()
 
 	StaticMeshComponent = CreateDefaultSubobject<UStaticMeshComponent>(StaticMeshName);
 	StaticMeshComponent->SetupAttachment(GetRootComponent());
-	if (UStaticMesh* DebugMesh = ConstructorHelpers::FObjectFinder<UStaticMesh>(DebugMeshName).Object; IsValid(DebugMesh) == true)
+	if (UStaticMesh* DebugMesh = ConstructorHelpers::FObjectFinder<UStaticMesh>(DebugMeshRef).Object; IsValid(DebugMesh) == true)
 	{
 		StaticMeshComponent->SetStaticMesh(DebugMesh);
 		StaticMeshComponent->SetWorldScale3D(FVector(.4f));

@@ -31,7 +31,7 @@ public:
 	static FName		SpringArmName;
 	static FName		CameraName;
 	static FName		StaticMeshName;
-	static const TCHAR* DebugMeshName;
+	static const TCHAR* DebugMeshRef;
 
 	virtual void		BeginPlay() override;
 	virtual void		SetupPlayerInputComponent(UInputComponent* PlayerInputComponent) override;
