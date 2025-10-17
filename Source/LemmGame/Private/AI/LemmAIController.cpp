@@ -2,5 +2,4 @@
 
 ALemmAIController::ALemmAIController()
 {
-	
 }

@@ -11,7 +11,8 @@
 		},
 		{
 			"Name": "LemmEditor",
-			"Type": "Editor"
+			"Type": "Editor",
+			"LoadingPhase": "Default"
 		}
 	],
 	"Plugins": [
@@ -21,6 +22,14 @@
 			"TargetAllowList": [
 				"Editor"
 			]
-		}
+		},
+		{
+			"Name": "GameplayStateTree",
+			"Enabled": true
+		},
+        {
+          "Name": "StateTree",
+          "Enabled": true
+        }
 	]
 }

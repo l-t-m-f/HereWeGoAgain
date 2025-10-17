@@ -7,6 +7,8 @@
 
 #include UE_INLINE_GENERATED_CPP_BY_NAME(LemmCharacterBase)
 
+FName ALemmCharacterBase::StateTreeName("StateTree");
+
 ALemmCharacterBase::ALemmCharacterBase()
 {
 	UCapsuleComponent *SuperCapsule = Super::GetCapsuleComponent();
@@ -24,6 +26,8 @@ ALemmCharacterBase::ALemmCharacterBase()
 	SuperCharacterMovement->bConstrainToPlane = true;
 	SuperCharacterMovement->SetPlaneConstraintNormal(FVector(1.f, 0.f, 0.f));
 
+	StateTreeComponent = CreateDefaultSubobject<UStateTreeComponent>(StateTreeName);
+	
 	AutoPossessAI = EAutoPossessAI::PlacedInWorldOrSpawned;
 	AIControllerClass = ALemmAIController::StaticClass();
 }

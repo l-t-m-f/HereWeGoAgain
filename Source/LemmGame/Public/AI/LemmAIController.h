@@ -1,6 +1,7 @@
 ﻿#pragma once
 
 #include "AIController.h"
+#include "Components/StateTreeAIComponent.h"
 
 #include "LemmAIController.generated.h"
 
@@ -11,5 +12,4 @@ class ALemmAIController : public AAIController
 	
 public:
 	ALemmAIController();
-	
 };
