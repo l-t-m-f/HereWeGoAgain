@@ -10,7 +10,7 @@ public class LemmGame : ModuleRules
 	
 		PublicDependencyModuleNames.AddRange(["Core", "CoreUObject", "Engine", "InputCore", "EnhancedInput"]);
 		PublicDependencyModuleNames.AddRange(["GameplayTags"]);
-		PublicDependencyModuleNames.AddRange(["AIModule", "StateTreeModule", "GameplayStateTreeModule"]);
+		PublicDependencyModuleNames.AddRange(["AIModule", "StateTreeModule", "GameplayStateTreeModule", "NavigationSystem"]);
 		PrivateDependencyModuleNames.AddRange([]);
 		
 	}

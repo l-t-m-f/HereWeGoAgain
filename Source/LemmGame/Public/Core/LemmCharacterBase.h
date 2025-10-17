@@ -11,11 +11,12 @@ class ALemmCharacterBase : public ACharacter
 {
 	GENERATED_BODY()
 
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, meta=(AllowPrivateAccess = true))
-	TObjectPtr<UStateTreeComponent> StateTreeComponent;
-	
 public:
 	ALemmCharacterBase();
-	
-	static FName StateTreeName;
+
+	UFUNCTION()
+	void					 RequestRoamFromControllerBecauseLanded(const FHitResult& Hit);
+
+	static FORCEINLINE float GetDefaultMaxWalkSpeed() { return 344.384f; }
+	static FORCEINLINE float GetDefaultLedgeCheckThreshold() { return 4124.9865f; }
 };
