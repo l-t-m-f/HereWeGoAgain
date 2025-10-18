@@ -48,11 +48,11 @@ public:
 private:
 	static FORCEINLINE float GetDefaultMaxFlySpeed()
 	{
-		return 199.3454f;
+		return 399.3454f;
 	}
 	static FORCEINLINE float GetBuffedMaxFlySpeed()
 	{
-		return 269.2134f;
+		return 469.2134f;
 	}
 	static FORCEINLINE float GetDefaultBrakingDecelerationFlying()
 	{

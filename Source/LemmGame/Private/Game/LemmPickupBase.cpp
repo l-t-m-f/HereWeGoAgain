@@ -1,0 +1,84 @@
+﻿#include "Game/LemmPickupBase.h"
+
+#include "Components/ArrowComponent.h"
+#include "Components/SphereComponent.h"
+#include "Kismet/KismetSystemLibrary.h"
+
+FName		 ALemmPickupBase::SphereName("Root");
+FName		 ALemmPickupBase::ArrowName("Arrow");
+FName		 ALemmPickupBase::StaticMeshName("Mesh");
+
+const TCHAR* ALemmPickupBase::BaseMeshRef(TEXT("/Script/Engine.StaticMesh'/Engine/BasicShapes/Sphere.Sphere'"));
+
+#include UE_INLINE_GENERATED_CPP_BY_NAME(LemmPickupBase)
+
+ALemmPickupBase::ALemmPickupBase()
+{
+	constexpr float DefaultLineThickness(2.f);
+	constexpr float DefaultSphereRadius(32.f);
+	SphereComponent = CreateDefaultSubobject<USphereComponent>(SphereName);
+	SetRootComponent(SphereComponent);
+	SphereComponent->ShapeColor = FColor(122, 122, 255);
+	SphereComponent->SetLineThickness(DefaultLineThickness);
+	SphereComponent->SetHiddenInGame(false);
+	SphereComponent->SetSphereRadius(DefaultSphereRadius);
+
+	constexpr float DefaultArrowLength(80.f);
+	constexpr float DefaultArrowSize(.75f);
+	ArrowComponent = CreateDefaultSubobject<UArrowComponent>(ArrowName);
+	ArrowComponent->SetupAttachment(GetRootComponent());
+	ArrowComponent->SetTreatAsASprite(false);
+	ArrowComponent->ArrowColor = FColor(0, 212, 255);
+	ArrowComponent->ArrowLength = DefaultArrowLength;
+	ArrowComponent->ArrowSize = DefaultArrowSize;
+	ArrowComponent->SetHiddenInGame(false);
+
+	StaticMeshComponent = CreateDefaultSubobject<UStaticMeshComponent>(StaticMeshName);
+	StaticMeshComponent->SetupAttachment(GetRootComponent());
+	if (UStaticMesh* Sphere = ConstructorHelpers::FObjectFinder<UStaticMesh>(BaseMeshRef).Object; IsValid(Sphere) == true)
+	{
+		constexpr float DefaultSphereScale3D(.5f);
+		StaticMeshComponent->SetStaticMesh(Sphere);
+		StaticMeshComponent->SetWorldScale3D(FVector(DefaultSphereScale3D));
+	}
+
+	SphereComponent->OnComponentBeginOverlap.AddDynamic(this, &ALemmPickupBase::OnSphereBeginOverlap);
+}
+
+void ALemmPickupBase::OnSphereBeginOverlap(UPrimitiveComponent* OverlappedComponent, AActor* OtherActor, UPrimitiveComponent* OtherComp, int32 OtherBodyIndex, bool bFromSweep, const FHitResult& SweepResult)
+{
+	if (IsValid(Cast<APawn>(OtherActor)) == true)
+	{
+		Execute_TryBeginInteract(this, OtherActor);
+	}
+}
+
+bool ALemmPickupBase::CanInteract() const
+{
+	return true;
+}
+
+void ALemmPickupBase::TryBeginInteract_Implementation(AActor* InSource)
+{
+	if (CanInteract() == true)
+	{
+		Execute_BeginInteract(this);
+		Execute_EndInteract(this);
+		K2_DoBlueprintDecorativeEffect();
+	}
+}
+
+void ALemmPickupBase::TryCancelInteract_Implementation(AActor* InSource)
+{
+	ILemmInteractible::TryCancelInteract_Implementation(InSource);
+}
+
+void ALemmPickupBase::BeginInteract_Implementation()
+{
+	UKismetSystemLibrary::PrintString(this, FString::Printf(TEXT("Collected pickup!")), true, true, FLinearColor(.5f, .66f, .66f), 3.5f, FName(__func__));
+}
+
+void ALemmPickupBase::EndInteract_Implementation()
+{
+	Destroy();
+}

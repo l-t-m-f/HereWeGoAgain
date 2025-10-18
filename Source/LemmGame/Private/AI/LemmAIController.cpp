@@ -6,6 +6,8 @@
 #include "Navigation/PathFollowingComponent.h"
 #include "NavigationSystem.h"
 
+#include UE_INLINE_GENERATED_CPP_BY_NAME(LemmAIController)
+
 ALemmAIController::ALemmAIController()
 {
 	UPathFollowingComponent* PFollowComp = GetPathFollowingComponent();
