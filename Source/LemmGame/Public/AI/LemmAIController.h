@@ -25,6 +25,6 @@ public:
 	
 	static FORCEINLINE float GetDefaultRoamingRadius()
 	{
-		return 2500.1576f;
+		return 5000.0576f;
 	}
 };
