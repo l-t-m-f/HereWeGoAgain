@@ -15,7 +15,7 @@ class ILemmMagicAffectable
 public:
 	UFUNCTION(BlueprintNativeEvent, BlueprintCallable)
 	void
-	BeginReceiveMagic(AActor *InSource);
+	BeginReceiveMagic(ULemmMagicSpellBase *Spell);
 
 	UFUNCTION(BlueprintNativeEvent, BlueprintCallable)
 	void

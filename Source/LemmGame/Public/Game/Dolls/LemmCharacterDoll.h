@@ -2,17 +2,17 @@
 
 #include "GameFramework/Character.h"
 
-#include "LemmCharacterBase.generated.h"
+#include "LemmCharacterDoll.generated.h"
 
 class UStateTreeComponent;
 
 UCLASS()
-class ALemmCharacterBase : public ACharacter
+class ALemmCharacterDoll : public ACharacter
 {
 	GENERATED_BODY()
 
 public:
-	ALemmCharacterBase();
+	ALemmCharacterDoll();
 
 	UFUNCTION()
 	void					 RequestRoamFromControllerBecauseLanded(const FHitResult& Hit);

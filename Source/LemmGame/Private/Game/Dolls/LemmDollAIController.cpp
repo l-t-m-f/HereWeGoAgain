@@ -1,4 +1,4 @@
-﻿#include "AI/LemmAIController.h"
+﻿#include "Game/Dolls/LemmDollAIController.h"
 
 #include "AI/NavigationSystemBase.h"
 #include "Blueprint/AIBlueprintHelperLibrary.h"
@@ -6,20 +6,20 @@
 #include "Navigation/PathFollowingComponent.h"
 #include "NavigationSystem.h"
 
-#include UE_INLINE_GENERATED_CPP_BY_NAME(LemmAIController)
+#include UE_INLINE_GENERATED_CPP_BY_NAME(LemmDollAIController)
 
-ALemmAIController::ALemmAIController()
+ALemmDollAIController::ALemmDollAIController()
 {
 	UPathFollowingComponent* PFollowComp = GetPathFollowingComponent();
-	PFollowComp->OnRequestFinished.AddUObject(this, &ALemmAIController::OnRoamCompleted);
+	PFollowComp->OnRequestFinished.AddUObject(this, &ALemmDollAIController::OnRoamCompleted);
 }
-void ALemmAIController::OnRoamCompleted(FAIRequestID FaiRequestID, const FPathFollowingResult& PathFollowingResult)
+void ALemmDollAIController::OnRoamCompleted(FAIRequestID FaiRequestID, const FPathFollowingResult& PathFollowingResult)
 {
 	RequestRoam();
 	UKismetSystemLibrary::PrintString(this, FString::Printf(TEXT("Roam completed with '%s'."), PathFollowingResult.IsSuccess() ? TEXT("success") : TEXT("failure")), true, true, FLinearColor(.67f, .14f, .55f), 3.5f, FName(__func__));
 }
 
-void ALemmAIController::RequestRoam()
+void ALemmDollAIController::RequestRoam()
 {
 	if (const UNavigationSystemV1* NavSys = FNavigationSystem::GetCurrent<UNavigationSystemV1>(GetWorld()))
 	{
@@ -35,8 +35,8 @@ void ALemmAIController::RequestRoam()
 		}
 	}
 }
-void ALemmAIController::BeginPlay()
+void ALemmDollAIController::BeginPlay()
 {
 	Super::BeginPlay();
-	GetWorldTimerManager().SetTimer(RoamBehavior, this, &ALemmAIController::RequestRoam, 6.f, true);
+	GetWorldTimerManager().SetTimer(RoamBehavior, this, &ALemmDollAIController::RequestRoam, 6.f, true);
 }

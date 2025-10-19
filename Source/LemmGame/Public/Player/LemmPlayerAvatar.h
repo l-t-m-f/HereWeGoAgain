@@ -4,6 +4,7 @@
 
 #include "LemmPlayerAvatar.generated.h"
 
+class ULemmMagicCastingComponent;
 class ULemmInputConfig;
 class UCameraComponent;
 class USpringArmComponent;
@@ -22,6 +23,9 @@ class ALemmPlayerAvatar : public ACharacter
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, meta = (AllowPrivateAccess = true))
 	TObjectPtr<UStaticMeshComponent> StaticMeshComponent;
 
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, meta = (AllowPrivateAccess = true))
+	TObjectPtr<ULemmMagicCastingComponent> MagicCastingComponent;
+
 	UPROPERTY(EditDefaultsOnly, BlueprintReadWrite, meta = (AllowPrivateAccess = true))
 	TObjectPtr<ULemmInputConfig> InputConfig;
 
@@ -31,6 +35,7 @@ public:
 	static FName		SpringArmName;
 	static FName		CameraName;
 	static FName		StaticMeshName;
+	static FName		MagicCastingName;
 	static const TCHAR* DebugMeshRef;
 
 	virtual void		BeginPlay() override;
@@ -46,16 +51,7 @@ public:
 	void				EndSpeedUpAction(const FInputActionValue& InputActionValue);
 
 private:
-	static FORCEINLINE float GetDefaultMaxFlySpeed()
-	{
-		return 399.3454f;
-	}
-	static FORCEINLINE float GetBuffedMaxFlySpeed()
-	{
-		return 469.2134f;
-	}
-	static FORCEINLINE float GetDefaultBrakingDecelerationFlying()
-	{
-		return 34.9957f;
-	}
+	static FORCEINLINE float GetDefaultMaxFlySpeed() { return 399.3454f; }
+	static FORCEINLINE float GetBuffedMaxFlySpeed() { return 469.2134f; }
+	static FORCEINLINE float GetDefaultBrakingDecelerationFlying() { return 34.9957f; }
 };

@@ -1,14 +1,14 @@
-﻿#include "Game/LemmSpawnBox.h"
+﻿#include "Game/Dolls/LemmDollBox.h"
 
+#include "Game/Dolls/LemmCharacterDoll.h"
 #include "Kismet/GameplayStatics.h"
-#include "Core/LemmCharacterBase.h"
 
-FName ALemmSpawnBox::StaticMeshName("Mesh");
+FName ALemmDollBox::StaticMeshName("Mesh");
 
-ALemmSpawnBox::ALemmSpawnBox(): OwningPlayerID(0)
+ALemmDollBox::ALemmDollBox(): OwningPlayerID(0)
 	, SpawnOffset(FVector(0.f, 0.f, -25.f))
 {
-	CharacterClass = ALemmCharacterBase::StaticClass();
+	CharacterClass = ALemmCharacterDoll::StaticClass();
 	
 	StaticMeshComponent = CreateDefaultSubobject<UStaticMeshComponent>(StaticMeshName);
 	SetRootComponent(StaticMeshComponent);
@@ -16,12 +16,12 @@ ALemmSpawnBox::ALemmSpawnBox(): OwningPlayerID(0)
 	StaticMeshComponent->SetCollisionResponseToChannel(ECC_Pawn, ECR_Overlap);
 }
 
-void ALemmSpawnBox::BeginPlay()
+void ALemmDollBox::BeginPlay()
 {
 	Super::BeginPlay();
 }
 
-void ALemmSpawnBox::RequestNewPawn()
+void ALemmDollBox::RequestNewPawn()
 {
 	FActorSpawnParameters SpawnParams= FActorSpawnParameters();
 	SpawnParams.SpawnCollisionHandlingOverride = ESpawnActorCollisionHandlingMethod::DontSpawnIfColliding;
@@ -33,12 +33,12 @@ void ALemmSpawnBox::RequestNewPawn()
 	}
 }
 
-void ALemmSpawnBox::BeginReceiveMagic_Implementation(AActor* InSource)
+void ALemmDollBox::BeginReceiveMagic_Implementation(ULemmMagicSpellBase *Spell)
 {
 	RequestNewPawn();
 }
 
-void ALemmSpawnBox::EndReceiveMagic_Implementation()
+void ALemmDollBox::EndReceiveMagic_Implementation()
 {
 	
 }

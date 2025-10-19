@@ -1,14 +1,14 @@
-﻿#include "Core/LemmCharacterBase.h"
+﻿#include "Game/Dolls/LemmCharacterDoll.h"
 
-#include "AI/LemmAIController.h"
+#include "Game/Dolls/LemmDollAIController.h"
 #include "Components/ArrowComponent.h"
 #include "Components/CapsuleComponent.h"
 #include "GameFramework/CharacterMovementComponent.h"
 #include "Kismet/KismetSystemLibrary.h"
 
-#include UE_INLINE_GENERATED_CPP_BY_NAME(LemmCharacterBase)
+#include UE_INLINE_GENERATED_CPP_BY_NAME(LemmCharacterDoll)
 
-ALemmCharacterBase::ALemmCharacterBase()
+ALemmCharacterDoll::ALemmCharacterDoll()
 {
 	UCapsuleComponent* SuperCapsule = Super::GetCapsuleComponent();
 	SuperCapsule->SetHiddenInGame(false);
@@ -28,15 +28,16 @@ ALemmCharacterBase::ALemmCharacterBase()
 	SuperCharacterMovement->LedgeCheckThreshold = GetDefaultLedgeCheckThreshold();
 	
 	AutoPossessAI = EAutoPossessAI::PlacedInWorldOrSpawned;
-	AIControllerClass = ALemmAIController::StaticClass();
-	
+	AIControllerClass = ALemmDollAIController::StaticClass();
 
-	LandedDelegate.AddDynamic(this, &ALemmCharacterBase::RequestRoamFromControllerBecauseLanded);
+	LandedDelegate.AddDynamic(this, &ALemmCharacterDoll::RequestRoamFromControllerBecauseLanded);
+	
+	
 }
 
-void ALemmCharacterBase::RequestRoamFromControllerBecauseLanded(const FHitResult& Hit)
+void ALemmCharacterDoll::RequestRoamFromControllerBecauseLanded(const FHitResult& Hit)
 {
-	if (ALemmAIController* CustomAIController = GetController<ALemmAIController>(); IsValid(CustomAIController))
+	if (ALemmDollAIController* CustomAIController = GetController<ALemmDollAIController>(); IsValid(CustomAIController))
 	{
 		CustomAIController->RequestRoam();
 		UKismetSystemLibrary::PrintString(this, FString::Printf(TEXT("AI possessed character landed and requesting roam!")), true, true, FLinearColor(.42f, .32f, .04f), 3.5f, FName(__func__));

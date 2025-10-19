@@ -2,10 +2,12 @@
 
 #include "AIController.h"
 
-#include "LemmAIController.generated.h"
+#include "LemmDollAIController.generated.h"
+
+class ULemmDollActionBase;
 
 UCLASS()
-class ALemmAIController : public AAIController
+class ALemmDollAIController : public AAIController
 {
 	GENERATED_BODY()
 
@@ -14,9 +16,12 @@ class ALemmAIController : public AAIController
 
 	UPROPERTY(VisibleAnywhere)
 	FTimerHandle RoamBehavior;
+
+	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, meta=(AllowPrivateAccess))
+	TObjectPtr<ULemmDollActionBase> CurrentAction;
 	
 public:
-	ALemmAIController();
+	ALemmDollAIController();
 
 	void OnRoamCompleted(FAIRequestID FaiRequestID, const FPathFollowingResult& PathFollowingResult);
 	void RequestRoam();

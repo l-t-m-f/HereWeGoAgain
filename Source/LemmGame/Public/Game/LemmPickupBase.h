@@ -1,5 +1,6 @@
 ﻿#pragma once
-#include "Interface/LemmInteractible.h"
+
+#include "Game/Interact/LemmInteractible.h"
 
 #include "LemmPickupBase.generated.h"
 

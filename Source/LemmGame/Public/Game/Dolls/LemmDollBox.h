@@ -1,13 +1,14 @@
 ﻿#pragma once
 
-#include "Interface/LemmMagicAffectable.h"
+#include "Game/Magic/LemmMagicAffectable.h"
 
-#include "LemmSpawnBox.generated.h"
+#include "LemmDollBox.generated.h"
 
-class ALemmCharacterBase;
+class ULemmMagicSpellBase;
+class ALemmCharacterDoll;
 
 UCLASS()
-class ALemmSpawnBox : public AActor, public ILemmMagicAffectable
+class ALemmDollBox : public AActor, public ILemmMagicAffectable
 {
 
 	GENERATED_BODY()
@@ -16,7 +17,7 @@ class ALemmSpawnBox : public AActor, public ILemmMagicAffectable
 	TObjectPtr<UStaticMeshComponent> StaticMeshComponent;
 
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, meta = (AllowPrivateAccess = true))
-	TSubclassOf<ALemmCharacterBase> CharacterClass;
+	TSubclassOf<ALemmCharacterDoll> CharacterClass;
 
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, meta = (AllowPrivateAccess = true))
 	int OwningPlayerID;
@@ -25,14 +26,14 @@ class ALemmSpawnBox : public AActor, public ILemmMagicAffectable
 	FVector SpawnOffset;
 
 public:
-	ALemmSpawnBox();
+	ALemmDollBox();
 
 	static FName StaticMeshName;
 
 	virtual void BeginPlay() override;
 
 	/* LemmMagicAffectable impl */
-	void BeginReceiveMagic_Implementation(AActor* InSource) override;
+	void BeginReceiveMagic_Implementation(ULemmMagicSpellBase *Spell) override;
 	void EndReceiveMagic_Implementation() override;
 	/* */
 

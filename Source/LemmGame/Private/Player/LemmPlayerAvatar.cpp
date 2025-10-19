@@ -4,11 +4,12 @@
 #include "Components/CapsuleComponent.h"
 #include "EnhancedInputComponent.h"
 #include "EnhancedInputSubsystems.h"
+#include "Game/Magic/LemmMagicCastingComponent.h"
 #include "GameFramework/CharacterMovementComponent.h"
 #include "GameFramework/SpringArmComponent.h"
 #include "Input/LemmInputConfig.h"
 #include "InputMappingContext.h"
-#include "Interface/LemmMagicAffectable.h"
+#include "Game/Magic/LemmMagicAffectable.h"
 #include "Kismet/KismetMathLibrary.h"
 #include "Kismet/KismetSystemLibrary.h"
 #include "LemmGame/LemmGameplayTags.h"
@@ -18,6 +19,7 @@
 FName		 ALemmPlayerAvatar::SpringArmName("CameraBoom");
 FName		 ALemmPlayerAvatar::CameraName("GameCam");
 FName		 ALemmPlayerAvatar::StaticMeshName("DebugMesh");
+FName		 ALemmPlayerAvatar::MagicCastingName("MagicCasting");
 
 const TCHAR* ALemmPlayerAvatar::DebugMeshRef(TEXT("/Script/Engine.StaticMesh'/Engine/BasicShapes/Cube.Cube'"));
 
@@ -49,6 +51,8 @@ ALemmPlayerAvatar::ALemmPlayerAvatar()
 		StaticMeshComponent->SetStaticMesh(DebugMesh);
 		StaticMeshComponent->SetWorldScale3D(FVector(.4f));
 	}
+
+	MagicCastingComponent = CreateDefaultSubobject<ULemmMagicCastingComponent>(MagicCastingName);
 
 	bUseControllerRotationYaw = false;
 }
@@ -128,7 +132,7 @@ void ALemmPlayerAvatar::MagicCastAction(const FInputActionValue& InputActionValu
 	if (FHitResult Hit; World->LineTraceSingleByObjectType(Hit, Start, End, Params) == true && Hit.bBlockingHit == true)
 	{
 		UKismetSystemLibrary::PrintString(World, FString::Printf(TEXT("Magic cast!")), true, true, FLinearColor(.15f, 1.f, .4f), 3.5f, FName(__func__));
-		ILemmMagicAffectable::Execute_BeginReceiveMagic(Hit.GetActor(), this);
+		ILemmMagicAffectable::Execute_BeginReceiveMagic(Hit.GetActor(), nullptr);
 	}
 }
 
