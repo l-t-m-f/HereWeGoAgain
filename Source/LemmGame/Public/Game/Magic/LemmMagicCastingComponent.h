@@ -8,9 +8,6 @@ UCLASS()
 class ULemmMagicCastingComponent : public UActorComponent
 {
 	GENERATED_BODY()
-
-	UPROPERTY(EditAnywhere, BlueprintReadOnly, meta=(AllowPrivateAccess = true))
-	float SpellCastTime;
 	
 	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, meta=(AllowPrivateAccess = true))
 	TObjectPtr<ULemmMagicSpellBase> NextSpell;
@@ -20,20 +17,26 @@ class ULemmMagicCastingComponent : public UActorComponent
 
 	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, meta=(AllowPrivateAccess = true))
 	TObjectPtr<APawn> OwningPawn;
+
+	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, meta=(AllowPrivateAccess = true))
+	FVector SpellStart;
+
+	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, meta=(AllowPrivateAccess = true))
+	FVector SpellEnd;
 	
 public:
 	ULemmMagicCastingComponent();
 
-	virtual void PostInitProperties() override;
+public:
+	void SetOwningPawn(APawn *InPawn);
+	
+	void TryCastNextSpell();
 	
 protected:
 	bool CanCastNextSpell() const;
-
-public:
-	void TryCastNextSpell();
 	
 	UFUNCTION(BlueprintImplementableEvent)
-	void K2_DoNextSpellDecorativeEffect();
+	void K2_DoMagicCastBlueprintDecorativeEffect();
 
 private:
 	void TryConnectNextSpell();

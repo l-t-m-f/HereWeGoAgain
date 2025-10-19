@@ -37,6 +37,10 @@ public:
 	void EndReceiveMagic_Implementation() override;
 	/* */
 
+protected:
+	UFUNCTION(BlueprintImplementableEvent)
+	void K2_DoOnMagicAffectedBlueprintDecorativeEffect();
+
 private:
 	void RequestNewPawn();
 };

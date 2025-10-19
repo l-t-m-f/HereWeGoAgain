@@ -4,7 +4,10 @@
 
 ULemmMagicSpellLight::ULemmMagicSpellLight()
 {
-	
+	SpellCastTime = .75f;
+	SpellCastDistance = 20.f;
+	SpellCastHeight = 97.f;
+	SpellRange = 515.f;
 }
 
 void ULemmMagicSpellLight::DoSpellEffect()

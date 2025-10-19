@@ -9,7 +9,6 @@
 #include "GameFramework/SpringArmComponent.h"
 #include "Input/LemmInputConfig.h"
 #include "InputMappingContext.h"
-#include "Game/Magic/LemmMagicAffectable.h"
 #include "Kismet/KismetMathLibrary.h"
 #include "Kismet/KismetSystemLibrary.h"
 #include "LemmGame/LemmGameplayTags.h"
@@ -63,6 +62,8 @@ void ALemmPlayerAvatar::BeginPlay()
 
 	UCharacterMovementComponent* SuperCharacterMovement = Super::GetCharacterMovement();
 	SuperCharacterMovement->SetMovementMode(MOVE_Flying);
+
+	MagicCastingComponent->SetOwningPawn(this);
 }
 
 void ALemmPlayerAvatar::SetupPlayerInputComponent(UInputComponent* PlayerInputComponent)
@@ -118,22 +119,7 @@ void ALemmPlayerAvatar::DelevateAction(const FInputActionValue& InputActionValue
 
 void ALemmPlayerAvatar::MagicCastAction(const FInputActionValue& InputActionValue)
 {
-	FCollisionObjectQueryParams Params = FCollisionObjectQueryParams();
-	Params.AddObjectTypesToQuery(ECC_GameTraceChannel1);
-	constexpr float FrontDist(20.f);
-	constexpr float EndDist(500.f);
-	constexpr float EndHeight(120.f);
-	const FVector	ForwardVector = UKismetMathLibrary::Quat_VectorForward(GetControlRotation().Quaternion());
-	const FVector	Front = ForwardVector * FrontDist;
-	const FVector	Start = GetActorLocation() + Front;
-	const FVector	End = Start + ForwardVector * EndDist + FVector(0.f, 0.f, EndHeight);
-	const UWorld*	World = GetWorld();
-	DrawDebugLine(World, Start, End, FColor::Orange, false, 2.f, false, 4.f);
-	if (FHitResult Hit; World->LineTraceSingleByObjectType(Hit, Start, End, Params) == true && Hit.bBlockingHit == true)
-	{
-		UKismetSystemLibrary::PrintString(World, FString::Printf(TEXT("Magic cast!")), true, true, FLinearColor(.15f, 1.f, .4f), 3.5f, FName(__func__));
-		ILemmMagicAffectable::Execute_BeginReceiveMagic(Hit.GetActor(), nullptr);
-	}
+	MagicCastingComponent->TryCastNextSpell();
 }
 
 void ALemmPlayerAvatar::HopAction(const FInputActionValue& InputActionValue)

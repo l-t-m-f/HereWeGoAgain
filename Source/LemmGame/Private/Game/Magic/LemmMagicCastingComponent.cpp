@@ -1,20 +1,40 @@
 ﻿#include "Game/Magic/LemmMagicCastingComponent.h"
 
 #include "Game/Magic/LemmMagicAffectable.h"
+#include "Game/Magic/LemmMagicSpellBase.h"
+#include "Game/Magic/LemmMagicSpellLight.h"
 #include "Kismet/KismetMathLibrary.h"
 #include "Kismet/KismetSystemLibrary.h"
 
 #include UE_INLINE_GENERATED_CPP_BY_NAME(LemmMagicCastingComponent)
 
 ULemmMagicCastingComponent::ULemmMagicCastingComponent()
-	: SpellCastTime(.75f)
 {
-	
+	NextSpell = NewObject<ULemmMagicSpellLight>(this, FName("MagicSpell_Light"));	
 }
 
-void ULemmMagicCastingComponent::PostInitProperties()
+void ULemmMagicCastingComponent::TryCastNextSpell()
 {
-	OwningPawn = Cast<APawn>(GetOwner());
+	if (CanCastNextSpell() == true)
+	{
+		K2_DoMagicCastBlueprintDecorativeEffect();
+
+		constexpr float PreviewTraceThickness(2.5f);
+		const FVector	ForwardVector = UKismetMathLibrary::Quat_VectorForward(OwningPawn->GetControlRotation().Quaternion());
+		const FVector	Front = ForwardVector * NextSpell->GetSpellCastDistance();
+		SpellStart = OwningPawn->GetActorLocation() + Front;
+		SpellEnd = SpellStart + ForwardVector * NextSpell->GetSpellRange() + FVector(0.f, 0.f, NextSpell->GetSpellCastHeight());
+		DrawDebugLine(GetWorld(), SpellStart, SpellEnd, FColor::Yellow, false, NextSpell->GetSpellCastTime(), false, PreviewTraceThickness);
+
+		FTimerManager& TimerManager = GetWorld()->GetTimerManager();
+		FTimerDelegate SpellDelegate = FTimerDelegate();
+		SpellDelegate.BindUObject(this, &ULemmMagicCastingComponent::TryConnectNextSpell);
+		TimerManager.SetTimer(SpellCast, SpellDelegate, NextSpell->GetSpellCastTime(), false);
+	}
+}
+void ULemmMagicCastingComponent::SetOwningPawn(APawn* InPawn)
+{
+	OwningPawn = InPawn;
 }
 
 bool ULemmMagicCastingComponent::CanCastNextSpell() const
@@ -22,33 +42,16 @@ bool ULemmMagicCastingComponent::CanCastNextSpell() const
 	return true;
 }
 
-void ULemmMagicCastingComponent::TryCastNextSpell()
-{
-	if (CanCastNextSpell() == true)
-	{
-		K2_DoNextSpellDecorativeEffect();
-		FTimerManager& TimerManager = GetWorld()->GetTimerManager();
-		FTimerDelegate SpellDelegate = FTimerDelegate();
-		SpellDelegate.BindUObject(this, &ULemmMagicCastingComponent::TryConnectNextSpell);
-		TimerManager.SetTimer(SpellCast, SpellDelegate, SpellCastTime, false);
-	}
-}
-
 void ULemmMagicCastingComponent::TryConnectNextSpell()
 {
+	const UWorld*				World = GetWorld();
 	FCollisionObjectQueryParams Params = FCollisionObjectQueryParams();
 	Params.AddObjectTypesToQuery(ECC_GameTraceChannel1);
-	constexpr float FrontDist(20.f);
-	constexpr float EndDist(500.f);
-	constexpr float EndHeight(120.f);
-	const FVector	ForwardVector = UKismetMathLibrary::Quat_VectorForward(OwningPawn->GetControlRotation().Quaternion());
-	const FVector	Front = ForwardVector * FrontDist;
-	const FVector	Start = OwningPawn->GetActorLocation() + Front;
-	const FVector	End = Start + ForwardVector * EndDist + FVector(0.f, 0.f, EndHeight);
-	const UWorld*	World = GetWorld();
-	DrawDebugLine(World, Start, End, FColor::Orange, false, 2.f, false, 4.f);
-	if (FHitResult Hit; World->LineTraceSingleByObjectType(Hit, Start, End, Params) == true && Hit.bBlockingHit == true)
+	if (FHitResult Hit; World->LineTraceSingleByObjectType(Hit, SpellStart, SpellEnd, Params) == true && Hit.bBlockingHit == true)
 	{
+		constexpr float ConnectTraceThickness(4.f);
+		constexpr float ConnectTraceDuration(.33f);
+		DrawDebugLine(GetWorld(), SpellStart, SpellEnd, FColor::Green, false, ConnectTraceDuration, false, ConnectTraceThickness);
 		UKismetSystemLibrary::PrintString(World, FString::Printf(TEXT("Magic connected!")), true, true, FLinearColor(.15f, 1.f, .4f), 3.5f, FName(__func__));
 		ILemmMagicAffectable::Execute_BeginReceiveMagic(Hit.GetActor(), NextSpell);
 	}

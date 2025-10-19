@@ -1,13 +1,17 @@
 ﻿#include "Game/Magic/LemmMagicSpellBase.h"
 
+#include "Kismet/KismetSystemLibrary.h"
 #include UE_INLINE_GENERATED_CPP_BY_NAME(LemmMagicSpellBase)
 
 ULemmMagicSpellBase::ULemmMagicSpellBase()
+	: SpellCastTime(0.f)
+	, SpellCastDistance(0.f)
+	, SpellCastHeight(0.f)
+	, SpellRange(0.f)
 {
-	
 }
 
 void ULemmMagicSpellBase::DoSpellEffect()
 {
-	
+	UKismetSystemLibrary::PrintWarning(FString::Printf(TEXT("Using base magic spell!")));
 }

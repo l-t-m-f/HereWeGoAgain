@@ -1,15 +1,17 @@
 ﻿#include "Game/Dolls/LemmDollBox.h"
 
 #include "Game/Dolls/LemmCharacterDoll.h"
+#include "Game/Magic/LemmMagicSpellLight.h"
 #include "Kismet/GameplayStatics.h"
 
 FName ALemmDollBox::StaticMeshName("Mesh");
 
-ALemmDollBox::ALemmDollBox(): OwningPlayerID(0)
+ALemmDollBox::ALemmDollBox()
+	: OwningPlayerID(0)
 	, SpawnOffset(FVector(0.f, 0.f, -25.f))
 {
 	CharacterClass = ALemmCharacterDoll::StaticClass();
-	
+
 	StaticMeshComponent = CreateDefaultSubobject<UStaticMeshComponent>(StaticMeshName);
 	SetRootComponent(StaticMeshComponent);
 	StaticMeshComponent->SetCollisionObjectType(ECC_GameTraceChannel1);
@@ -23,7 +25,7 @@ void ALemmDollBox::BeginPlay()
 
 void ALemmDollBox::RequestNewPawn()
 {
-	FActorSpawnParameters SpawnParams= FActorSpawnParameters();
+	FActorSpawnParameters SpawnParams = FActorSpawnParameters();
 	SpawnParams.SpawnCollisionHandlingOverride = ESpawnActorCollisionHandlingMethod::DontSpawnIfColliding;
 	FVector SpawnLocation = GetActorLocation();
 	SpawnLocation += SpawnOffset;
@@ -33,12 +35,13 @@ void ALemmDollBox::RequestNewPawn()
 	}
 }
 
-void ALemmDollBox::BeginReceiveMagic_Implementation(ULemmMagicSpellBase *Spell)
+void ALemmDollBox::BeginReceiveMagic_Implementation(ULemmMagicSpellBase* Spell)
 {
-	RequestNewPawn();
+	if (Spell->IsA(ULemmMagicSpellLight::StaticClass()) == true)
+	{
+		K2_DoOnMagicAffectedBlueprintDecorativeEffect();
+		RequestNewPawn();
+	}
 }
 
-void ALemmDollBox::EndReceiveMagic_Implementation()
-{
-	
-}
+void ALemmDollBox::EndReceiveMagic_Implementation() {}

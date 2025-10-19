@@ -4,7 +4,7 @@
 
 #include "LemmDollAIController.generated.h"
 
-class ULemmDollActionBase;
+class ULemmDollBehaviorBase;
 
 UCLASS()
 class ALemmDollAIController : public AAIController
@@ -18,7 +18,7 @@ class ALemmDollAIController : public AAIController
 	FTimerHandle RoamBehavior;
 
 	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, meta=(AllowPrivateAccess))
-	TObjectPtr<ULemmDollActionBase> CurrentAction;
+	TObjectPtr<ULemmDollBehaviorBase> CurrentAction;
 	
 public:
 	ALemmDollAIController();
