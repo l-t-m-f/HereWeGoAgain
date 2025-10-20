@@ -1,8 +1,8 @@
 ﻿#include "Game/Dolls/LemmCharacterDoll.h"
 
-#include "Game/Dolls/LemmDollAIController.h"
 #include "Components/ArrowComponent.h"
 #include "Components/CapsuleComponent.h"
+#include "Game/Dolls/LemmDollAIController.h"
 #include "GameFramework/CharacterMovementComponent.h"
 #include "Kismet/KismetSystemLibrary.h"
 
@@ -26,20 +26,13 @@ ALemmCharacterDoll::ALemmCharacterDoll()
 	SuperCharacterMovement->bCanWalkOffLedges = true;
 	SuperCharacterMovement->MaxWalkSpeed = GetDefaultMaxWalkSpeed();
 	SuperCharacterMovement->LedgeCheckThreshold = GetDefaultLedgeCheckThreshold();
-	
+	SuperCharacterMovement->SetWalkableFloorAngle(65.f);
+
 	AutoPossessAI = EAutoPossessAI::PlacedInWorldOrSpawned;
 	AIControllerClass = ALemmDollAIController::StaticClass();
-
-	LandedDelegate.AddDynamic(this, &ALemmCharacterDoll::RequestRoamFromControllerBecauseLanded);
-	
-	
 }
-
-void ALemmCharacterDoll::RequestRoamFromControllerBecauseLanded(const FHitResult& Hit)
+void ALemmCharacterDoll::BeginPlay()
 {
-	if (ALemmDollAIController* CustomAIController = GetController<ALemmDollAIController>(); IsValid(CustomAIController))
-	{
-		CustomAIController->RequestRoam();
-		UKismetSystemLibrary::PrintString(this, FString::Printf(TEXT("AI possessed character landed and requesting roam!")), true, true, FLinearColor(.42f, .32f, .04f), 3.5f, FName(__func__));
-	}
+	Super::BeginPlay();
+	GetController<ALemmDollAIController>()->SetCurrentBehavior(ALemmDollAIController::GetDefaultDollBehavior());
 }

@@ -1,6 +1,7 @@
 ﻿#pragma once
 
 #include "AIController.h"
+#include "LemmDollBehaviorRoam.h"
 
 #include "LemmDollAIController.generated.h"
 
@@ -11,25 +12,14 @@ class ALemmDollAIController : public AAIController
 {
 	GENERATED_BODY()
 
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, meta=(AllowPrivateAccess = true))
-	FVector Destination;
+	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, meta = (AllowPrivateAccess))
+	TObjectPtr<ULemmDollBehaviorBase> CurrentBehavior;
 
-	UPROPERTY(VisibleAnywhere)
-	FTimerHandle RoamBehavior;
-
-	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, meta=(AllowPrivateAccess))
-	TObjectPtr<ULemmDollBehaviorBase> CurrentAction;
-	
 public:
 	ALemmDollAIController();
 
-	void OnRoamCompleted(FAIRequestID FaiRequestID, const FPathFollowingResult& PathFollowingResult);
-	void RequestRoam();
+	void			   SetCurrentBehavior(TSubclassOf<ULemmDollBehaviorBase> BehaviorClass);
 
-	virtual void BeginPlay() override;
-	
-	static FORCEINLINE float GetDefaultRoamingRadius()
-	{
-		return 5000.0576f;
-	}
+	static FORCEINLINE TSubclassOf<ULemmDollBehaviorBase> GetDefaultDollBehavior() { return ULemmDollBehaviorRoam::StaticClass(); }
+	FORCEINLINE ULemmDollBehaviorBase*					  GetCurrentBehavior() const { return CurrentBehavior; }
 };
