@@ -1,7 +1,7 @@
 ﻿#pragma once
 
+#include "Game/Magic/LemmMagicAffectable.h"
 #include "GameFramework/Character.h"
-#include "LemmDollBehaviorRoam.h"
 
 #include "LemmCharacterDoll.generated.h"
 
@@ -9,7 +9,7 @@ class ULemmDollBehaviorBase;
 class UStateTreeComponent;
 
 UCLASS()
-class ALemmCharacterDoll : public ACharacter
+class ALemmCharacterDoll : public ACharacter, public ILemmMagicAffectable
 {
 	GENERATED_BODY()
 
@@ -17,7 +17,14 @@ public:
 	ALemmCharacterDoll();
 
 	virtual void BeginPlay() override;
+
+	/* ILemmMagicAffectable */
+
+	virtual void BeginReceiveMagic_Implementation(ULemmMagicSpellBase* Spell) override;
+	virtual void EndReceiveMagic_Implementation() override;
 	
-	static FORCEINLINE float GetDefaultMaxWalkSpeed() { return 344.384f; }
+	/* */
+	
+	static FORCEINLINE float GetDefaultMaxWalkSpeed() { return 144.384f; }
 	static FORCEINLINE float GetDefaultLedgeCheckThreshold() { return 4124.9865f; }
 };

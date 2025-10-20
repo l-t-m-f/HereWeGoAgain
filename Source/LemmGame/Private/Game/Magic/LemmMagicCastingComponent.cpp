@@ -10,7 +10,7 @@
 
 ULemmMagicCastingComponent::ULemmMagicCastingComponent()
 {
-	NextSpell = NewObject<ULemmMagicSpellLight>(this, FName("MagicSpell_Light"));	
+	NextSpell = NewObject<ULemmMagicSpellLight>(this, FName("MagicSpell_Light"));
 }
 
 void ULemmMagicCastingComponent::TryCastNextSpell()
@@ -47,8 +47,13 @@ void ULemmMagicCastingComponent::TryConnectNextSpell()
 	const UWorld*				World = GetWorld();
 	FCollisionObjectQueryParams Params = FCollisionObjectQueryParams();
 	Params.AddObjectTypesToQuery(ECC_GameTraceChannel1);
+	Params.AddObjectTypesToQuery(ECC_Pawn);
 	if (FHitResult Hit; World->LineTraceSingleByObjectType(Hit, SpellStart, SpellEnd, Params) == true && Hit.bBlockingHit == true)
 	{
+		if (Hit.GetActor()->Implements<ULemmMagicAffectable>() == false)
+		{
+			return;
+		}
 		constexpr float ConnectTraceThickness(4.f);
 		constexpr float ConnectTraceDuration(.33f);
 		DrawDebugLine(GetWorld(), SpellStart, SpellEnd, FColor::Green, false, ConnectTraceDuration, false, ConnectTraceThickness);

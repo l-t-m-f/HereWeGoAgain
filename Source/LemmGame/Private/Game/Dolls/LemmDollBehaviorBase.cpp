@@ -13,7 +13,7 @@ ULemmDollBehaviorBase::ULemmDollBehaviorBase()
 
 void ULemmDollBehaviorBase::UnregisterBehavior()
 {
-	BeginDestroy();
+	ConditionalBeginDestroy();
 }
 
 void ULemmDollBehaviorBase::RegisterBehavior(ALemmCharacterDoll* InDoll)
@@ -30,10 +30,12 @@ void ULemmDollBehaviorBase::ExecuteBehavior()
 	FTimerManager& TimerManager = GetWorld()->GetTimerManager();
 	TimerManager.SetTimer(TaskExecutionLoop, this, &ULemmDollBehaviorBase::BehaviorTasks, TaskExecutionFrequency, true);
 }
+
 void ULemmDollBehaviorBase::StopExecutingBehavior()
 {
+	FTimerManager& TimerManager = GetWorld()->GetTimerManager();
+	TimerManager.ClearTimer(TaskExecutionLoop);
 	TaskExecutionLoop.Invalidate();
-	TaskExecutionLoop = FTimerHandle();
 }
 
 void ULemmDollBehaviorBase::SetTaskExecutionFrequency(const float InValue)

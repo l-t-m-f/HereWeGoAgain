@@ -3,6 +3,7 @@
 #include "Components/ArrowComponent.h"
 #include "Components/CapsuleComponent.h"
 #include "Game/Dolls/LemmDollAIController.h"
+#include "Game/Dolls/LemmDollBehaviorBuild.h"
 #include "GameFramework/CharacterMovementComponent.h"
 #include "Kismet/KismetSystemLibrary.h"
 
@@ -18,8 +19,10 @@ ALemmCharacterDoll::ALemmCharacterDoll()
 	USkeletalMeshComponent* SuperSkeleton = Super::GetMesh();
 	SuperSkeleton->SetCollisionResponseToChannel(ECC_GameTraceChannel1, ECR_Ignore);
 
+#if WITH_EDITORONLY_DATA
 	UArrowComponent* SuperArrow = Super::GetArrowComponent();
 	SuperArrow->SetHiddenInGame(false);
+#endif
 
 	UCharacterMovementComponent* SuperCharacterMovement = Super::GetCharacterMovement();
 	SuperCharacterMovement->bOrientRotationToMovement = true;
@@ -35,4 +38,16 @@ void ALemmCharacterDoll::BeginPlay()
 {
 	Super::BeginPlay();
 	GetController<ALemmDollAIController>()->SetCurrentBehavior(ALemmDollAIController::GetDefaultDollBehavior());
+}
+
+void ALemmCharacterDoll::BeginReceiveMagic_Implementation(ULemmMagicSpellBase* Spell)
+{
+	ILemmMagicAffectable::BeginReceiveMagic_Implementation(Spell);
+	GetController<ALemmDollAIController>()->SetCurrentBehavior(ULemmDollBehaviorBuild::StaticClass());
+	UKismetSystemLibrary::PrintString(this, FString::Printf(TEXT("Doll hit with magic!")), true, true, FLinearColor(.44f, .9f, .1f), 3.5f, FName(__func__));
+}
+
+void ALemmCharacterDoll::EndReceiveMagic_Implementation()
+{
+	ILemmMagicAffectable::EndReceiveMagic_Implementation();
 }

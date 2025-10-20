@@ -17,8 +17,11 @@ ULemmDollBehaviorRoam::ULemmDollBehaviorRoam()
 
 void ULemmDollBehaviorRoam::UnregisterBehavior()
 {
-	UPathFollowingComponent* PFollowComp = GetOwningDoll()->GetController<AAIController>()->GetPathFollowingComponent();
+	AAIController*			 OwningAIController = GetOwningDoll()->GetController<AAIController>();
+	UPathFollowingComponent* PFollowComp = OwningAIController->GetPathFollowingComponent();
 	PFollowComp->OnRequestFinished.Remove(OnRoamRequestFinishedDelegate);
+	StopExecutingBehavior();
+	OwningAIController->StopMovement();
 	Super::UnregisterBehavior();
 }
 
