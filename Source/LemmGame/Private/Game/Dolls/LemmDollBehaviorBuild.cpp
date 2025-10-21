@@ -4,6 +4,8 @@
 #include "Game/Dolls/LemmDollStaircase.h"
 #include "GameFramework/CharacterMovementComponent.h"
 
+#include UE_INLINE_GENERATED_CPP_BY_NAME(LemmDollBehaviorBuild)
+
 ULemmDollBehaviorBuild::ULemmDollBehaviorBuild()
 {
 	SetTaskExecutionFrequency(1.f);
