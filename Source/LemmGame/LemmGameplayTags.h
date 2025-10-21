@@ -11,6 +11,8 @@ namespace LemmTags
 	LEMMGAME_API	UE_DECLARE_GAMEPLAY_TAG_EXTERN(InputTag_Hop);
 	LEMMGAME_API	UE_DECLARE_GAMEPLAY_TAG_EXTERN(InputTag_Dash);
 	LEMMGAME_API	UE_DECLARE_GAMEPLAY_TAG_EXTERN(InputTag_SpeedUp);
+
+	LEMMGAME_API	UE_DECLARE_GAMEPLAY_TAG_EXTERN(BuffTag_RingMaxWalkSpeed);
 	
 	LEMMGAME_API	FGameplayTag FindTagByString(const FString& TagString, bool bMatchPartialString = false);
 }

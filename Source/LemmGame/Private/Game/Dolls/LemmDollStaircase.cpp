@@ -4,9 +4,11 @@
 #include "Components/BoxComponent.h"
 #include "Components/InstancedStaticMeshComponent.h"
 
-FName		 ALemmDollStaircase::BoxName("Root");
-FName		 ALemmDollStaircase::ArrowName("Arrow");
-FName		 ALemmDollStaircase::InstancedStaticMeshName("StaircaseMeshes");
+FName ALemmDollStaircase::BoxName("Root");
+FName ALemmDollStaircase::InstancedStaticMeshName("StaircaseMeshes");
+#if WITH_EDITORONLY_DATA
+FName ALemmDollStaircase::ArrowName("EditorArrow");
+#endif
 
 const TCHAR* ALemmDollStaircase::StaircaseMeshRef(TEXT("/Script/Engine.StaticMesh'/Game/LevelPrototyping/Build/SM_LemmGeneratedStaircaseStep.SM_LemmGeneratedStaircaseStep'"));
 

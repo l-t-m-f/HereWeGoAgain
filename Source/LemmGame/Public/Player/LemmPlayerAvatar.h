@@ -4,6 +4,7 @@
 
 #include "LemmPlayerAvatar.generated.h"
 
+class ULemmBuffComponent;
 class ULemmMagicCastingComponent;
 class ULemmInputConfig;
 class UCameraComponent;
@@ -26,29 +27,36 @@ class ALemmPlayerAvatar : public ACharacter
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, meta = (AllowPrivateAccess = true))
 	TObjectPtr<ULemmMagicCastingComponent> MagicCastingComponent;
 
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, meta = (AllowPrivateAccess = true))
+	TObjectPtr<ULemmBuffComponent> BuffComponent;
+
 	UPROPERTY(EditDefaultsOnly, BlueprintReadWrite, meta = (AllowPrivateAccess = true))
 	TObjectPtr<ULemmInputConfig> InputConfig;
 
 public:
 	ALemmPlayerAvatar();
 
-	static FName		SpringArmName;
-	static FName		CameraName;
-	static FName		StaticMeshName;
-	static FName		MagicCastingName;
-	static const TCHAR* DebugMeshRef;
+	static FName					SpringArmName;
+	static FName					CameraName;
+	static FName					StaticMeshName;
+	static FName					MagicCastingName;
+	static FName					BuffName;
+	static const TCHAR*				DebugMeshRef;
 
-	virtual void		BeginPlay() override;
-	virtual void		SetupPlayerInputComponent(UInputComponent* PlayerInputComponent) override;
+	virtual void					BeginPlay() override;
+	virtual void					Tick(float DeltaSeconds) override;
+	virtual void					SetupPlayerInputComponent(UInputComponent* PlayerInputComponent) override;
 
-	void				MoveAction(const FInputActionValue& InputActionValue);
-	void				LookAction(const FInputActionValue& InputActionValue);
-	void				DelevateAction(const FInputActionValue& InputActionValue);
-	void				MagicCastAction(const FInputActionValue& InputActionValue);
-	void				HopAction(const FInputActionValue& InputActionValue);
-	void				DashAction(const FInputActionValue& InputActionValue);
-	void				BeginSpeedUpAction(const FInputActionValue& InputActionValue);
-	void				EndSpeedUpAction(const FInputActionValue& InputActionValue);
+	void							MoveAction(const FInputActionValue& InputActionValue);
+	void							LookAction(const FInputActionValue& InputActionValue);
+	void							DelevateAction(const FInputActionValue& InputActionValue);
+	void							MagicCastAction(const FInputActionValue& InputActionValue);
+	void							HopAction(const FInputActionValue& InputActionValue);
+	void							DashAction(const FInputActionValue& InputActionValue);
+	void							BeginSpeedUpAction(const FInputActionValue& InputActionValue);
+	void							EndSpeedUpAction(const FInputActionValue& InputActionValue);
+
+	FORCEINLINE ULemmBuffComponent* GetBuffs() const { return BuffComponent; }
 
 private:
 	static FORCEINLINE float GetDefaultMaxFlySpeed() { return 399.3454f; }

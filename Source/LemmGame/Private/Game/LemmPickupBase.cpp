@@ -4,9 +4,12 @@
 #include "Components/SphereComponent.h"
 #include "Kismet/KismetSystemLibrary.h"
 
-FName		 ALemmPickupBase::SphereName("Root");
-FName		 ALemmPickupBase::ArrowName("Arrow");
-FName		 ALemmPickupBase::StaticMeshName("Mesh");
+FName ALemmPickupBase::SphereName("Root");
+FName ALemmPickupBase::StaticMeshName("Mesh");
+
+#if WITH_EDITORONLY_DATA
+FName ALemmPickupBase::ArrowName("EditorArrow");
+#endif
 
 const TCHAR* ALemmPickupBase::BaseMeshRef(TEXT("/Script/Engine.StaticMesh'/Engine/BasicShapes/Sphere.Sphere'"));
 
@@ -34,7 +37,7 @@ ALemmPickupBase::ALemmPickupBase()
 	ArrowComponent->ArrowSize = DefaultArrowSize;
 	ArrowComponent->SetHiddenInGame(false);
 #endif
-	
+
 	StaticMeshComponent = CreateDefaultSubobject<UStaticMeshComponent>(StaticMeshName);
 	StaticMeshComponent->SetupAttachment(GetRootComponent());
 	if (UStaticMesh* Sphere = ConstructorHelpers::FObjectFinder<UStaticMesh>(BaseMeshRef).Object; IsValid(Sphere) == true)

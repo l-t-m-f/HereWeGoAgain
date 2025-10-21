@@ -19,16 +19,19 @@ class ALemmPickupBase : public AActor, public ILemmInteractible
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, meta = (AllowPrivateAccess = true))
 	TObjectPtr<UArrowComponent> ArrowComponent;
 #endif
-	
+
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, meta = (AllowPrivateAccess = true))
 	TObjectPtr<UStaticMeshComponent> StaticMeshComponent;
 
 public:
 	ALemmPickupBase();
 
-	static FName		SphereName;
-	static FName		ArrowName;
-	static FName		StaticMeshName;
+	static FName SphereName;
+	static FName StaticMeshName;
+
+#if WITH_EDITORONLY_DATA
+	static FName ArrowName;
+#endif
 
 	static const TCHAR* BaseMeshRef;
 

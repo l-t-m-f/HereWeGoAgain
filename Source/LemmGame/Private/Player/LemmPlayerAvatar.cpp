@@ -4,6 +4,7 @@
 #include "Components/CapsuleComponent.h"
 #include "EnhancedInputComponent.h"
 #include "EnhancedInputSubsystems.h"
+#include "Game/LemmBuffComponent.h"
 #include "Game/Magic/LemmMagicCastingComponent.h"
 #include "GameFramework/CharacterMovementComponent.h"
 #include "GameFramework/SpringArmComponent.h"
@@ -19,6 +20,7 @@ FName		 ALemmPlayerAvatar::SpringArmName("CameraBoom");
 FName		 ALemmPlayerAvatar::CameraName("GameCam");
 FName		 ALemmPlayerAvatar::StaticMeshName("DebugMesh");
 FName		 ALemmPlayerAvatar::MagicCastingName("MagicCasting");
+FName		 ALemmPlayerAvatar::BuffName("Buffs");
 
 const TCHAR* ALemmPlayerAvatar::DebugMeshRef(TEXT("/Script/Engine.StaticMesh'/Engine/BasicShapes/Cube.Cube'"));
 
@@ -53,6 +55,8 @@ ALemmPlayerAvatar::ALemmPlayerAvatar()
 
 	MagicCastingComponent = CreateDefaultSubobject<ULemmMagicCastingComponent>(MagicCastingName);
 
+	BuffComponent = CreateDefaultSubobject<ULemmBuffComponent>(BuffName);
+
 	bUseControllerRotationYaw = false;
 }
 
@@ -64,6 +68,12 @@ void ALemmPlayerAvatar::BeginPlay()
 	SuperCharacterMovement->SetMovementMode(MOVE_Flying);
 
 	MagicCastingComponent->SetOwningPawn(this);
+}
+
+void ALemmPlayerAvatar::Tick(float DeltaSeconds)
+{
+	Super::Tick(DeltaSeconds);
+	UKismetSystemLibrary::PrintString(this, FString::Printf(TEXT("Walk speed: %.0f"), GetCharacterMovement()->MaxWalkSpeed), true, true, FLinearColor::Gray, 0.5f, FName(__func__));
 }
 
 void ALemmPlayerAvatar::SetupPlayerInputComponent(UInputComponent* PlayerInputComponent)

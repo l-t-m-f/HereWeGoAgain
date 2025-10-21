@@ -12,6 +12,8 @@ namespace LemmTags
 	UE_DEFINE_GAMEPLAY_TAG_COMMENT(InputTag_Dash, "InputTag.Dash", "Dash input.");
 	UE_DEFINE_GAMEPLAY_TAG_COMMENT(InputTag_SpeedUp, "InputTag.SpeedUp", "Speed Up input.");
 
+	UE_DEFINE_GAMEPLAY_TAG_COMMENT(BuffTag_RingMaxWalkSpeed, "BuffTag.RingMaxWalkSpeed", "Ring MaxWalkSpeed buff.");
+	
 	FGameplayTag FindTagByString(const FString& TagString, bool bMatchPartialString)
 	{
 		const UGameplayTagsManager& Manager = UGameplayTagsManager::Get();
