@@ -4,6 +4,7 @@
 #include "Components/CapsuleComponent.h"
 #include "Game/Dolls/LemmDollAIController.h"
 #include "Game/Dolls/LemmDollBehaviorBuild.h"
+#include "Game/Dolls/LemmDollBehaviorDig.h"
 #include "GameFramework/CharacterMovementComponent.h"
 #include "Kismet/KismetSystemLibrary.h"
 #include "NavigationInvokerComponent.h"
@@ -61,7 +62,7 @@ void ALemmCharacterDoll::SetContinuousMoveVector(FVector InValue)
 void ALemmCharacterDoll::BeginReceiveMagic_Implementation(ULemmMagicSpellBase* Spell)
 {
 	ILemmMagicAffectable::BeginReceiveMagic_Implementation(Spell);
-	GetController<ALemmDollAIController>()->SetCurrentBehavior(ULemmDollBehaviorBuild::StaticClass());
+	GetController<ALemmDollAIController>()->SetCurrentBehavior(ULemmDollBehaviorDig::StaticClass());
 	UKismetSystemLibrary::PrintString(this, FString::Printf(TEXT("Doll hit with magic!")), true, true, FLinearColor(.44f, .9f, .1f), 3.5f, FName(__func__));
 }
 

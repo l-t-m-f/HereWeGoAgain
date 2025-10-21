@@ -41,6 +41,5 @@ void ULemmDollBehaviorBuild::ExecuteBehavior()
 
 void ULemmDollBehaviorBuild::BehaviorTasks()
 {
-	Super::BehaviorTasks();
 	BuiltStaircase->BuildStep();
 }

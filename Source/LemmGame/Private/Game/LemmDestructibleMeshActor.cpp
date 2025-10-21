@@ -11,14 +11,17 @@ const TCHAR* ALemmDestructibleMeshActor::CarveToolShape(TEXT("/Script/Engine.Sta
 ALemmDestructibleMeshActor::ALemmDestructibleMeshActor()
 {
 	CarveToolMesh = ConstructorHelpers::FObjectFinder<UStaticMesh>(CarveToolShape).Object;
+
+	UDynamicMeshComponent* SuperDynamicMeshComponent = Super::GetDynamicMeshComponent();
+	SuperDynamicMeshComponent->bEnableComplexCollision = true;
+	SuperDynamicMeshComponent->CollisionType = CTF_UseComplexAsSimple;
+	SuperDynamicMeshComponent->SetCollisionObjectType(ECC_WorldDynamic);
 }
 
-void ALemmDestructibleMeshActor::OnConstruction(const FTransform& Transform)
+void ALemmDestructibleMeshActor::RebuildGeneratedMesh(UDynamicMesh* TargetMesh)
 {
-	Super::OnConstruction(Transform);
+	Super::RebuildGeneratedMesh(TargetMesh);
 
-	UDynamicMeshComponent*	   SuperDynamicMeshComponent = Super::GetDynamicMeshComponent();
-	UDynamicMesh*			   DynamicMesh = SuperDynamicMeshComponent->GetDynamicMesh();
 	UDynamicMesh*			   AppendMesh = AllocateComputeMesh();
 	EGeometryScriptOutcomePins CopyMeshResult;
 	UGeometryScriptLibrary_StaticMeshFunctions::CopyMeshFromStaticMeshV2(BaseStaticMesh, AppendMesh, FGeometryScriptCopyMeshFromAssetOptions(), FGeometryScriptMeshReadLOD(), CopyMeshResult);
@@ -26,7 +29,7 @@ void ALemmDestructibleMeshActor::OnConstruction(const FTransform& Transform)
 	{
 		return;
 	}
-	UGeometryScriptLibrary_MeshBasicEditFunctions::AppendMesh(DynamicMesh, AppendMesh, FTransform(), false, FGeometryScriptAppendMeshOptions());
+	UGeometryScriptLibrary_MeshBasicEditFunctions::AppendMesh(TargetMesh, AppendMesh, FTransform(), false, FGeometryScriptAppendMeshOptions());
 }
 
 void ALemmDestructibleMeshActor::CarveHole(const FVector& Location)
@@ -40,5 +43,5 @@ void ALemmDestructibleMeshActor::CarveHole(const FVector& Location)
 	{
 		return;
 	}
-	UGeometryScriptLibrary_MeshBooleanFunctions::ApplyMeshBoolean(DynamicMesh, FTransform(Location), ToolMesh, FTransform::Identity, EGeometryScriptBooleanOperation::Subtract, FGeometryScriptMeshBooleanOptions());
+	UGeometryScriptLibrary_MeshBooleanFunctions::ApplyMeshBoolean(DynamicMesh, FTransform(FVector::ZeroVector), ToolMesh, FTransform(Location), EGeometryScriptBooleanOperation::Subtract, FGeometryScriptMeshBooleanOptions());
 }

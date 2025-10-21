@@ -21,8 +21,8 @@ public:
 
 	static const TCHAR* CarveToolShape;
 
-	virtual void		OnConstruction(const FTransform& Transform) override;
-
+	virtual void RebuildGeneratedMesh(UDynamicMesh* TargetMesh) override;
+	
 	UFUNCTION(BlueprintCallable)
 	void CarveHole(const FVector& Location);
 };
