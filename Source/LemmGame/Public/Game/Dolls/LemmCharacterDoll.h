@@ -5,6 +5,7 @@
 
 #include "LemmCharacterDoll.generated.h"
 
+class UNavigationInvokerComponent;
 class ULemmDollBehaviorBase;
 class UStateTreeComponent;
 
@@ -13,10 +14,21 @@ class ALemmCharacterDoll : public ACharacter, public ILemmMagicAffectable
 {
 	GENERATED_BODY()
 
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, meta=(AllowPrivateAccess = true))
+	TObjectPtr<UNavigationInvokerComponent> NavigationInvokerComponent;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, meta=(AllowPrivateAccess = true))
+	FVector ContinuousMoveVector;
+	
 public:
 	ALemmCharacterDoll();
 
+	static FName NavigationInvokerName;
+
 	virtual void BeginPlay() override;
+	virtual void Tick(float DeltaSeconds) override;
+
+	void SetContinuousMoveVector(FVector InValue);
 
 	/* ILemmMagicAffectable */
 

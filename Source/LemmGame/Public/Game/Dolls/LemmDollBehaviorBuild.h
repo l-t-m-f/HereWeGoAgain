@@ -16,6 +16,7 @@ class ULemmDollBehaviorBuild : public ULemmDollBehaviorBase
 public:
 	ULemmDollBehaviorBuild();
 
+	virtual void UnregisterBehavior() override;
 	virtual void RegisterBehavior(ALemmCharacterDoll* InDoll) override;
 
 	virtual void ExecuteBehavior() override;

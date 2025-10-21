@@ -2,11 +2,18 @@
 
 #include "Game/Dolls/LemmCharacterDoll.h"
 #include "Game/Dolls/LemmDollStaircase.h"
+#include "GameFramework/CharacterMovementComponent.h"
 
 ULemmDollBehaviorBuild::ULemmDollBehaviorBuild()
 {
 	SetTaskExecutionFrequency(1.f);
 	BuiltStaircase = nullptr;
+}
+void ULemmDollBehaviorBuild::UnregisterBehavior()
+{
+	GetOwningDoll()->SetContinuousMoveVector(FVector::ZeroVector);
+	GetOwningDoll()->GetCharacterMovement()->MaxWalkSpeed = ALemmCharacterDoll::GetDefaultMaxWalkSpeed();
+	Super::UnregisterBehavior();
 }
 
 void ULemmDollBehaviorBuild::RegisterBehavior(ALemmCharacterDoll* InDoll)
@@ -26,6 +33,8 @@ void ULemmDollBehaviorBuild::ExecuteBehavior()
 	constexpr float BuildDistance(45.f);
 	const FVector	BuildLocation = OwnerLocation + (OwnerFront * BuildDistance);
 	BuiltStaircase = GetWorld()->SpawnActor<ALemmDollStaircase>(BuildLocation, OwnerRotation, SpawnParams);
+	GetOwningDoll()->SetContinuousMoveVector(OwnerFront);
+	GetOwningDoll()->GetCharacterMovement()->MaxWalkSpeed = 15.f;
 }
 
 void ULemmDollBehaviorBuild::BehaviorTasks()

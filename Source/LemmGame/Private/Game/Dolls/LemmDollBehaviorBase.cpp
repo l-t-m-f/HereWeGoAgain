@@ -13,6 +13,7 @@ ULemmDollBehaviorBase::ULemmDollBehaviorBase()
 
 void ULemmDollBehaviorBase::UnregisterBehavior()
 {
+	StopExecutingBehavior();
 	ConditionalBeginDestroy();
 }
 

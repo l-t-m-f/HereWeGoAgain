@@ -23,6 +23,7 @@ ALemmPickupBase::ALemmPickupBase()
 	SphereComponent->SetHiddenInGame(false);
 	SphereComponent->SetSphereRadius(DefaultSphereRadius);
 
+#if WITH_EDITORONLY_DATA
 	constexpr float DefaultArrowLength(80.f);
 	constexpr float DefaultArrowSize(.75f);
 	ArrowComponent = CreateDefaultSubobject<UArrowComponent>(ArrowName);
@@ -32,7 +33,8 @@ ALemmPickupBase::ALemmPickupBase()
 	ArrowComponent->ArrowLength = DefaultArrowLength;
 	ArrowComponent->ArrowSize = DefaultArrowSize;
 	ArrowComponent->SetHiddenInGame(false);
-
+#endif
+	
 	StaticMeshComponent = CreateDefaultSubobject<UStaticMeshComponent>(StaticMeshName);
 	StaticMeshComponent->SetupAttachment(GetRootComponent());
 	if (UStaticMesh* Sphere = ConstructorHelpers::FObjectFinder<UStaticMesh>(BaseMeshRef).Object; IsValid(Sphere) == true)

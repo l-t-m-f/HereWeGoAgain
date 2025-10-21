@@ -6,10 +6,14 @@
 #include "Game/Dolls/LemmDollBehaviorBuild.h"
 #include "GameFramework/CharacterMovementComponent.h"
 #include "Kismet/KismetSystemLibrary.h"
+#include "NavigationInvokerComponent.h"
 
 #include UE_INLINE_GENERATED_CPP_BY_NAME(LemmCharacterDoll)
 
+FName ALemmCharacterDoll::NavigationInvokerName("NavInvoker");
+
 ALemmCharacterDoll::ALemmCharacterDoll()
+	: ContinuousMoveVector(FVector::ZeroVector)
 {
 	UCapsuleComponent* SuperCapsule = Super::GetCapsuleComponent();
 	SuperCapsule->SetHiddenInGame(false);
@@ -31,13 +35,27 @@ ALemmCharacterDoll::ALemmCharacterDoll()
 	SuperCharacterMovement->LedgeCheckThreshold = GetDefaultLedgeCheckThreshold();
 	SuperCharacterMovement->SetWalkableFloorAngle(65.f);
 
+	NavigationInvokerComponent = CreateDefaultSubobject<UNavigationInvokerComponent>(NavigationInvokerName);
+
 	AutoPossessAI = EAutoPossessAI::PlacedInWorldOrSpawned;
 	AIControllerClass = ALemmDollAIController::StaticClass();
 }
+
 void ALemmCharacterDoll::BeginPlay()
 {
 	Super::BeginPlay();
 	GetController<ALemmDollAIController>()->SetCurrentBehavior(ALemmDollAIController::GetDefaultDollBehavior());
+}
+
+void ALemmCharacterDoll::Tick(float DeltaSeconds)
+{
+	Super::Tick(DeltaSeconds);
+	AddMovementInput(ContinuousMoveVector, 1.f);
+}
+
+void ALemmCharacterDoll::SetContinuousMoveVector(FVector InValue)
+{
+	ContinuousMoveVector = InValue;
 }
 
 void ALemmCharacterDoll::BeginReceiveMagic_Implementation(ULemmMagicSpellBase* Spell)

@@ -12,24 +12,26 @@ class ALemmPickupBase : public AActor, public ILemmInteractible
 {
 	GENERATED_BODY()
 
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, meta=(AllowPrivateAccess = true))
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, meta = (AllowPrivateAccess = true))
 	TObjectPtr<USphereComponent> SphereComponent;
 
-	UPROPERTY(EditAnywhere, BlueprintReadOnly, meta=(AllowPrivateAccess = true))
+#if WITH_EDITORONLY_DATA
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, meta = (AllowPrivateAccess = true))
 	TObjectPtr<UArrowComponent> ArrowComponent;
+#endif
 	
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, meta=(AllowPrivateAccess = true))
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, meta = (AllowPrivateAccess = true))
 	TObjectPtr<UStaticMeshComponent> StaticMeshComponent;
-	
+
 public:
 	ALemmPickupBase();
 
-	static FName SphereName;
-	static FName ArrowName;
-	static FName StaticMeshName;
+	static FName		SphereName;
+	static FName		ArrowName;
+	static FName		StaticMeshName;
 
-	static const TCHAR *BaseMeshRef;
-	
+	static const TCHAR* BaseMeshRef;
+
 	UFUNCTION(BlueprintImplementableEvent)
 	void K2_DoBlueprintDecorativeEffect();
 
@@ -39,12 +41,14 @@ public:
 	/* ILemmInteractible begins. */
 protected:
 	virtual bool CanInteract() const override;
+
 public:
 	void TryBeginInteract_Implementation(AActor* InSource) override;
 	void TryCancelInteract_Implementation(AActor* InSource) override;
+
 protected:
 	void BeginInteract_Implementation() override;
 	void EndInteract_Implementation() override;
-	
-	/* ILemmInteractible ends. */	
+
+	/* ILemmInteractible ends. */
 };

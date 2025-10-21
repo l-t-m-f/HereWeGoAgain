@@ -2,22 +2,35 @@
 
 #include "LemmDollStaircase.generated.h"
 
+class UArrowComponent;
+class UBoxComponent;
+
 UCLASS()
 class ALemmDollStaircase : public AActor
 {
 	GENERATED_BODY()
 
-	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, meta=(AllowPrivateAccess = true))
+	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, meta = (AllowPrivateAccess = true))
 	int StepCount;
 
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, meta = (AllowPrivateAccess = true))
-	TObjectPtr<UInstancedStaticMeshComponent> InstancedStaticMeshComponent;
+	TObjectPtr<UBoxComponent> BoxComponent;
+
+#if WITH_EDITORONLY_DATA
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, meta = (AllowPrivateAccess = true))
+	TObjectPtr<UArrowComponent> ArrowComponent;
+#endif
 	
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, meta = (AllowPrivateAccess = true))
+	TObjectPtr<UInstancedStaticMeshComponent> InstancedStaticMeshComponent;
+
 public:
 	ALemmDollStaircase();
 
-	void BuildStep();
+	void				BuildStep();
 
-	static FName InstancedStaticMeshName;
-	static const TCHAR *StaircaseMeshRef;
+	static FName		BoxName;
+	static FName		ArrowName;
+	static FName		InstancedStaticMeshName;
+	static const TCHAR* StaircaseMeshRef;
 };
