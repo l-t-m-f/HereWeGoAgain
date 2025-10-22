@@ -1,11 +1,10 @@
 ﻿#pragma once
-
-#include "GeometryActors/GeneratedDynamicMeshActor.h"
+#include "DynamicMeshActor.h"
 
 #include "LemmDestructibleMeshActor.generated.h"
 
 UCLASS(Blueprintable)
-class ALemmDestructibleMeshActor : public AGeneratedDynamicMeshActor
+class ALemmDestructibleMeshActor : public ADynamicMeshActor
 {
 
 	GENERATED_BODY()
@@ -21,8 +20,8 @@ public:
 
 	static const TCHAR* CarveToolShape;
 
-	virtual void RebuildGeneratedMesh(UDynamicMesh* TargetMesh) override;
-	
+	virtual void OnConstruction(const FTransform& Transform) override;
+
 	UFUNCTION(BlueprintCallable)
 	void CarveHole(const FVector& Location);
 };

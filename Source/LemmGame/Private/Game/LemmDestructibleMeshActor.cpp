@@ -18,10 +18,10 @@ ALemmDestructibleMeshActor::ALemmDestructibleMeshActor()
 	SuperDynamicMeshComponent->SetCollisionObjectType(ECC_WorldDynamic);
 }
 
-void ALemmDestructibleMeshActor::RebuildGeneratedMesh(UDynamicMesh* TargetMesh)
+void ALemmDestructibleMeshActor::OnConstruction(const FTransform& Transform)
 {
-	Super::RebuildGeneratedMesh(TargetMesh);
-
+	Super::OnConstruction(Transform);
+	UDynamicMeshComponent* SuperDynamicMeshComponent = Super::GetDynamicMeshComponent();
 	UDynamicMesh*			   AppendMesh = AllocateComputeMesh();
 	EGeometryScriptOutcomePins CopyMeshResult;
 	UGeometryScriptLibrary_StaticMeshFunctions::CopyMeshFromStaticMeshV2(BaseStaticMesh, AppendMesh, FGeometryScriptCopyMeshFromAssetOptions(), FGeometryScriptMeshReadLOD(), CopyMeshResult);
@@ -29,9 +29,8 @@ void ALemmDestructibleMeshActor::RebuildGeneratedMesh(UDynamicMesh* TargetMesh)
 	{
 		return;
 	}
-	UGeometryScriptLibrary_MeshBasicEditFunctions::AppendMesh(TargetMesh, AppendMesh, FTransform(), false, FGeometryScriptAppendMeshOptions());
+	UGeometryScriptLibrary_MeshBasicEditFunctions::AppendMesh(SuperDynamicMeshComponent->GetDynamicMesh(), AppendMesh, FTransform(), false, FGeometryScriptAppendMeshOptions());
 }
-
 void ALemmDestructibleMeshActor::CarveHole(const FVector& Location)
 {
 	UDynamicMeshComponent*	   SuperDynamicMeshComponent = Super::GetDynamicMeshComponent();
