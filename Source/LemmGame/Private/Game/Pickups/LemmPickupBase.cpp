@@ -15,10 +15,11 @@ const TCHAR* ALemmPickupBase::BaseMeshRef(TEXT("/Script/Engine.StaticMesh'/Engin
 
 #include UE_INLINE_GENERATED_CPP_BY_NAME(LemmPickupBase)
 
-ALemmPickupBase::ALemmPickupBase() : bRotatePickup(false)
+ALemmPickupBase::ALemmPickupBase()
+	: bRotatePickup(false), RotationRate(0.f)
 {
 	PrimaryActorTick.bCanEverTick = true;
-	
+
 	constexpr float DefaultLineThickness(2.f);
 	constexpr float DefaultSphereRadius(32.f);
 	SphereComponent = CreateDefaultSubobject<USphereComponent>(SphereName);
@@ -27,6 +28,9 @@ ALemmPickupBase::ALemmPickupBase() : bRotatePickup(false)
 	SphereComponent->SetLineThickness(DefaultLineThickness);
 	SphereComponent->SetHiddenInGame(false);
 	SphereComponent->SetSphereRadius(DefaultSphereRadius);
+	SphereComponent->SetCollisionObjectType(ECC_WorldDynamic);
+	SphereComponent->SetCollisionResponseToAllChannels(ECR_Block);
+	SphereComponent->SetCollisionResponseToChannel(ECC_Pawn, ECR_Overlap);
 
 #if WITH_EDITORONLY_DATA
 	constexpr float DefaultArrowLength(80.f);
@@ -57,7 +61,7 @@ void ALemmPickupBase::Tick(float DeltaSeconds)
 	Super::Tick(DeltaSeconds);
 	if (bRotatePickup == true)
 	{
-		StaticMeshComponent->AddRelativeRotation(FRotator(0.f, 0.25f, 0.f));
+		StaticMeshComponent->AddRelativeRotation(FRotator(0.f, RotationRate, 0.f));
 	}
 }
 void ALemmPickupBase::OnSphereBeginOverlap(UPrimitiveComponent* OverlappedComponent, AActor* OtherActor, UPrimitiveComponent* OtherComp, int32 OtherBodyIndex, bool bFromSweep, const FHitResult& SweepResult)
@@ -102,3 +106,9 @@ void ALemmPickupBase::SetRotatePickup(const bool bInState)
 {
 	bRotatePickup = bInState;
 }
+
+void ALemmPickupBase::SetRotationRate(float InValue)
+{
+	RotationRate = InValue;	
+}
+

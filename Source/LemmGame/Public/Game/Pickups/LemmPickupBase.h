@@ -26,6 +26,9 @@ class ALemmPickupBase : public AActor, public ILemmInteractible
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, meta=(AllowPrivateAccess = true))
 	bool bRotatePickup;
 
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, meta=(AllowPrivateAccess = true))
+	float RotationRate;
+
 public:
 	ALemmPickupBase();
 
@@ -61,6 +64,7 @@ protected:
 	/* ILemmInteractible ends. */
 
 	void SetRotatePickup(bool bInState);
+	void SetRotationRate(float InValue);
 	
 	FORCEINLINE UStaticMeshComponent* GetStaticMeshComponent() const { return StaticMeshComponent; }
 };

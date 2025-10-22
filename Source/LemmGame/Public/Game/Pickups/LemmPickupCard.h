@@ -19,6 +19,8 @@ public:
 	static const TCHAR* CardMeshRef;
 
 	virtual void BeginPlay() override;
+	virtual void Tick(float DeltaSeconds) override;
+	virtual void LifeSpanExpired() override;
 	virtual void		BeginInteract_Implementation(AActor* InSource) override;
 
 private:

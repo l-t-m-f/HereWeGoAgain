@@ -30,7 +30,7 @@ void ALemmPickupSpawner::SpawnPickupInArea()
 {
 	constexpr float						  SpawnTraceLength(4000.f);
 	constexpr float						  SpawnTraceDuration(.5f);
-	constexpr float						  SpawnTraceRadius(20.f);
+	constexpr float						  SpawnTraceRadius(5.f);
 	TArray<TEnumAsByte<EObjectTypeQuery>> ObjectTypes = TArray<TEnumAsByte<EObjectTypeQuery>>();
 	TArray<AActor*>						  IgnoreList = TArray<AActor*>();
 	ObjectTypes.Add(EObjectTypeQuery::ObjectTypeQuery1);
@@ -54,7 +54,7 @@ void ALemmPickupSpawner::SpawnPickupInArea()
 	while (true);
 	FActorSpawnParameters SpawnParams = FActorSpawnParameters();
 	SpawnParams.SpawnCollisionHandlingOverride = ESpawnActorCollisionHandlingMethod::AlwaysSpawn;
-	GetWorld()->SpawnActor<ALemmPickupBase>(ALemmPickupCard::StaticClass(), Hit.ImpactPoint, FRotator::ZeroRotator, SpawnParams);
+	GetWorld()->SpawnActor<ALemmPickupBase>(ALemmPickupCard::StaticClass(), Hit.ImpactPoint + FVector(0.f, 0.f, 200.f), FRotator::ZeroRotator, SpawnParams);
 	UKismetSystemLibrary::PrintString(this, FString::Printf(TEXT("New pickup spawned at %s!"), *Hit.ImpactPoint.ToCompactString()));
 	UKismetSystemLibrary::DrawDebugCircle(this, GetActorLocation(), AreaRadius, 12, FLinearColor(1.f, 1.f, 1.f), 2.5f, 5.f, FVector(1, 0, 0), FVector(0, 1, 0));
 	FTimerManager& TimerManager = GetWorld()->GetTimerManager();
