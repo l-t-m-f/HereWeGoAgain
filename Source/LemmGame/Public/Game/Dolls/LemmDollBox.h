@@ -25,6 +25,15 @@ class ALemmDollBox : public AActor, public ILemmMagicAffectable
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, meta = (AllowPrivateAccess = true, MakeEditWidget = true))
 	FVector SpawnOffset;
 
+	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, meta = (AllowPrivateAccess = true))
+	FTimerHandle SpawnRoutine;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, meta = (AllowPrivateAccess = true))
+	bool bSpawnDisabled;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, meta=(AllowPrivateAccess = true))
+	int32 DollContentCount;
+
 public:
 	ALemmDollBox();
 
@@ -33,7 +42,7 @@ public:
 	virtual void BeginPlay() override;
 
 	/* LemmMagicAffectable impl */
-	void BeginReceiveMagic_Implementation(ULemmMagicSpellBase *Spell) override;
+	void BeginReceiveMagic_Implementation(ULemmMagicSpellBase* Spell) override;
 	void EndReceiveMagic_Implementation() override;
 	/* */
 
@@ -43,4 +52,6 @@ protected:
 
 private:
 	void RequestNewPawn();
+
+	void ReenableSpawn();
 };

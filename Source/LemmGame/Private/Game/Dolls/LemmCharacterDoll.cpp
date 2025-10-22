@@ -3,7 +3,6 @@
 #include "Components/ArrowComponent.h"
 #include "Components/CapsuleComponent.h"
 #include "Game/Dolls/LemmDollAIController.h"
-#include "Game/Dolls/LemmDollBehaviorDig.h"
 #include "Game/Magic/LemmMagicSpellBase.h"
 #include "GameFramework/CharacterMovementComponent.h"
 #include "Kismet/KismetSystemLibrary.h"

@@ -1,5 +1,8 @@
 ﻿#include "Game/Dolls/LemmDollBox.h"
 
+#include "Core/LemmGameStateBase.h"
+#include "Core/LemmUtilitiesLibrary.h"
+#include "Core/LemmVictoryComponent.h"
 #include "Game/Dolls/LemmCharacterDoll.h"
 #include "Kismet/GameplayStatics.h"
 
@@ -22,10 +25,25 @@ ALemmDollBox::ALemmDollBox()
 void ALemmDollBox::BeginPlay()
 {
 	Super::BeginPlay();
+
+	const ALemmGameStateBase*	 ProjectGameState = ULemmUtilitiesLibrary::GetProjectGameState(this);
+	const ULemmVictoryComponent* VictoryComponent = ProjectGameState->GetComponentByClass<ULemmVictoryComponent>();
+	DollContentCount = VictoryComponent->GetTotalDolls();
+
+	FTimerManager& TimerManager = GetWorld()->GetTimerManager();
+	TimerManager.SetTimer(SpawnRoutine, FTimerDelegate().CreateUObject(this, &ALemmDollBox::RequestNewPawn), 1.5f, true);
 }
 
 void ALemmDollBox::RequestNewPawn()
 {
+	if (bSpawnDisabled == true)
+	{
+		return;
+	}
+	if (DollContentCount <= 0)
+	{
+		return;
+	}
 	FActorSpawnParameters SpawnParams = FActorSpawnParameters();
 	SpawnParams.SpawnCollisionHandlingOverride = ESpawnActorCollisionHandlingMethod::DontSpawnIfColliding;
 	FVector SpawnLocation = GetActorLocation();
@@ -33,16 +51,21 @@ void ALemmDollBox::RequestNewPawn()
 	if (AActor* NewPawn = GetWorld()->SpawnActor<AActor>(CharacterClass, SpawnLocation, FRotator::ZeroRotator, SpawnParams); IsValid(NewPawn) == true)
 	{
 		UKismetSystemLibrary::PrintString(this, FString::Printf(TEXT("Spawn box received new pawn request!")), true, true, FLinearColor::Green, 3.5f, FName(__func__));
+		DollContentCount--;
 	}
+}
+
+void ALemmDollBox::ReenableSpawn()
+{
+	bSpawnDisabled = false;
 }
 
 void ALemmDollBox::BeginReceiveMagic_Implementation(ULemmMagicSpellBase* Spell)
 {
-	// if (Spell->IsA(ULemmMagicSpellSpades::StaticClass()) == true)
-	// {
-		K2_DoOnMagicAffectedBlueprintDecorativeEffect();
-		RequestNewPawn();
-	// }
+	K2_DoOnMagicAffectedBlueprintDecorativeEffect();
+	bSpawnDisabled = true;
+	FTimerManager& TimerManager = GetWorld()->GetTimerManager();
+	TimerManager.SetTimer(SpawnRoutine, FTimerDelegate().CreateUObject(this, &ALemmDollBox::ReenableSpawn), 10.f, false);
 }
 
 void ALemmDollBox::EndReceiveMagic_Implementation() {}
