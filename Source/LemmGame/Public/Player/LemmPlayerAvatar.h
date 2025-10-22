@@ -22,9 +22,6 @@ class ALemmPlayerAvatar : public ACharacter
 	TObjectPtr<UCameraComponent> CameraComponent;
 
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, meta = (AllowPrivateAccess = true))
-	TObjectPtr<UStaticMeshComponent> StaticMeshComponent;
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, meta = (AllowPrivateAccess = true))
 	TObjectPtr<ULemmMagicCastingComponent> MagicCastingComponent;
 
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, meta = (AllowPrivateAccess = true))
@@ -41,10 +38,8 @@ public:
 
 	static FName					SpringArmName;
 	static FName					CameraName;
-	static FName					StaticMeshName;
 	static FName					MagicCastingName;
 	static FName					BuffName;
-	static const TCHAR*				DebugMeshRef;
 
 	virtual void					BeginPlay() override;
 	virtual void					Tick(float DeltaSeconds) override;

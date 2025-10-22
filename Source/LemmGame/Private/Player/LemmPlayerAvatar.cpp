@@ -18,19 +18,16 @@
 
 FName		 ALemmPlayerAvatar::SpringArmName("CameraBoom");
 FName		 ALemmPlayerAvatar::CameraName("GameCam");
-FName		 ALemmPlayerAvatar::StaticMeshName("DebugMesh");
 FName		 ALemmPlayerAvatar::MagicCastingName("MagicCasting");
 FName		 ALemmPlayerAvatar::BuffName("Buffs");
-
-const TCHAR* ALemmPlayerAvatar::DebugMeshRef(TEXT("/Script/Engine.StaticMesh'/Engine/BasicShapes/Cube.Cube'"));
 
 ALemmPlayerAvatar::ALemmPlayerAvatar()
 {
 	UCapsuleComponent* SuperCapsule = Super::GetCapsuleComponent();
-	SuperCapsule->SetCapsuleHalfHeight(48.f);
-	SuperCapsule->SetCapsuleRadius(30.f);
-	SuperCapsule->ShapeColor = FColor::Purple;
-	SuperCapsule->SetLineThickness(2.f);
+	SuperCapsule->SetCapsuleHalfHeight(39.f);
+	SuperCapsule->SetCapsuleRadius(39.f);
+	SuperCapsule->ShapeColor = FColor::Cyan;
+	SuperCapsule->SetLineThickness(1.2f);
 	SuperCapsule->SetHiddenInGame(false);
 
 	UCharacterMovementComponent* SuperCharacterMovement = Super::GetCharacterMovement();
@@ -41,20 +38,16 @@ ALemmPlayerAvatar::ALemmPlayerAvatar()
 	SpringArmComponent = CreateDefaultSubobject<USpringArmComponent>(SpringArmName);
 	SpringArmComponent->SetupAttachment(GetRootComponent());
 	SpringArmComponent->bUsePawnControlRotation = true;
-	SpringArmComponent->TargetArmLength = 219.9475f;
+	SpringArmComponent->TargetArmLength = 259.94751f;
+	SpringArmComponent->bEnableCameraLag = true;
+	SpringArmComponent->bEnableCameraRotationLag = true;
+	SpringArmComponent->CameraLagSpeed = 6.f;
+	SpringArmComponent->CameraRotationLagSpeed = 12.f;
 	SpringArmComponent->SocketOffset = ALemmPlayerAvatar::GetStillSocketOffset();
 
 	CameraComponent = CreateDefaultSubobject<UCameraComponent>(CameraName);
 	CameraComponent->SetupAttachment(SpringArmComponent, SpringArmComponent->GetAttachSocketName());
 	CameraComponent->SetFieldOfView(ALemmPlayerAvatar::GetStillFieldOfView());
-
-	StaticMeshComponent = CreateDefaultSubobject<UStaticMeshComponent>(StaticMeshName);
-	StaticMeshComponent->SetupAttachment(GetRootComponent());
-	if (UStaticMesh* DebugMesh = ConstructorHelpers::FObjectFinder<UStaticMesh>(DebugMeshRef).Object; IsValid(DebugMesh) == true)
-	{
-		StaticMeshComponent->SetStaticMesh(DebugMesh);
-		StaticMeshComponent->SetWorldScale3D(FVector(.4f));
-	}
 
 	MagicCastingComponent = CreateDefaultSubobject<ULemmMagicCastingComponent>(MagicCastingName);
 
@@ -77,7 +70,7 @@ void ALemmPlayerAvatar::Tick(float DeltaSeconds)
 {
 	Super::Tick(DeltaSeconds);
 	const UCharacterMovementComponent* SuperCharacterMovement = Super::GetCharacterMovement();
-	UKismetSystemLibrary::PrintString(this, FString::Printf(TEXT("Fly speed: %.0f || Decel.: %.0f"), SuperCharacterMovement->MaxFlySpeed, SuperCharacterMovement->BrakingDecelerationFlying), true, true, FLinearColor::Gray, 0.5f, FName(__func__));
+	UKismetSystemLibrary::PrintString(this, FString::Printf(TEXT("Fly speed: %.0f || Decel.: %.0f"), SuperCharacterMovement->MaxFlySpeed, SuperCharacterMovement->BrakingDecelerationFlying), true, false, FLinearColor::Gray, 0.5f, FName(__func__));
 
 	if (bMoveFiring == true)
 	{
