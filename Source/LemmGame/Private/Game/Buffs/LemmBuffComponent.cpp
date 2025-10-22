@@ -10,21 +10,23 @@ ULemmBuffComponent::ULemmBuffComponent()
 
 void ULemmBuffComponent::ApplySpeedBuff(const FLemmSpeedBuff& SpeedBuff)
 {
-	RegisteredCharacterMovement->MaxWalkSpeed += SpeedBuff.HeadFragment.MaxWalkSpeedBuff;
+	RegisteredCharacterMovement->MaxFlySpeed += SpeedBuff.HeadFragment.MaxSpeedBuff;
+	RegisteredCharacterMovement->BrakingDecelerationFlying += SpeedBuff.HeadFragment.BrakingDecelerationBuff;
 	FTimerHandle   NewBuff = FTimerHandle();
 	FTimerManager& TimerManager = GetWorld()->GetTimerManager();
 	FTimerDelegate TimerDel;
-	TimerDel.BindUObject(this, &ULemmBuffComponent::ClearBuff, SpeedBuff.HeadFragment);
+	TimerDel.BindUObject(this, &ULemmBuffComponent::ClearSpeedBuff, SpeedBuff.HeadFragment);
 	TimerManager.SetTimer(NewBuff, TimerDel, SpeedBuff.Duration, false);
 	Buffs.Add(SpeedBuff.HeadFragment.BuffTag, NewBuff);
 }
 
-void ULemmBuffComponent::ClearBuff(const FLemmSpeedBuffHeadFragment SpeedBuff)
+void ULemmBuffComponent::ClearSpeedBuff(const FLemmSpeedBuffHeadFragment SpeedBuff)
 {
 	FTimerManager& TimerManager = GetWorld()->GetTimerManager();
 	FTimerHandle   BuffToClear = Buffs.FindRef(SpeedBuff.BuffTag);
 	TimerManager.ClearTimer(BuffToClear);
-	RegisteredCharacterMovement->MaxWalkSpeed -= SpeedBuff.MaxWalkSpeedBuff;
+	RegisteredCharacterMovement->MaxFlySpeed -= SpeedBuff.MaxSpeedBuff;
+	RegisteredCharacterMovement->BrakingDecelerationFlying -= SpeedBuff.BrakingDecelerationBuff;
 	UKismetSystemLibrary::PrintString(this, FString::Printf(TEXT("Buff cleared from player!")), true, true, FLinearColor(.22f, .62f, .55f), 3.5f, FName(__func__));
 	Buffs.FindAndRemoveChecked(SpeedBuff.BuffTag);
 }

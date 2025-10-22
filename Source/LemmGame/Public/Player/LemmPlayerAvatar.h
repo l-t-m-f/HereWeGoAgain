@@ -33,6 +33,9 @@ class ALemmPlayerAvatar : public ACharacter
 	UPROPERTY(EditDefaultsOnly, BlueprintReadWrite, meta = (AllowPrivateAccess = true))
 	TObjectPtr<ULemmInputConfig> InputConfig;
 
+	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, meta=(AllowPrivateAccess = true))
+	bool bMoveFiring;
+	
 public:
 	ALemmPlayerAvatar();
 
@@ -48,6 +51,7 @@ public:
 	virtual void					SetupPlayerInputComponent(UInputComponent* PlayerInputComponent) override;
 
 	void							MoveAction(const FInputActionValue& InputActionValue);
+	void							StopMoveAction(const FInputActionValue& InputActionValue);
 	void							LookAction(const FInputActionValue& InputActionValue);
 	void							DelevateAction(const FInputActionValue& InputActionValue);
 	void							MagicCastAction(const FInputActionValue& InputActionValue);
@@ -59,7 +63,11 @@ public:
 	FORCEINLINE ULemmBuffComponent* GetBuffs() const { return BuffComponent; }
 
 private:
-	static FORCEINLINE float GetDefaultMaxFlySpeed() { return 399.3454f; }
-	static FORCEINLINE float GetBuffedMaxFlySpeed() { return 469.2134f; }
-	static FORCEINLINE float GetDefaultBrakingDecelerationFlying() { return 34.9957f; }
+	static FORCEINLINE float   GetDefaultMaxFlySpeed() { return 399.3454f; }
+	static FORCEINLINE float   GetBuffedMaxFlySpeed() { return 469.2134f; }
+	static FORCEINLINE float   GetDefaultBrakingDecelerationFlying() { return 34.9957f; }
+	static FORCEINLINE FVector GetStillSocketOffset() { return FVector(0.f, 32.9984f, 49.0014f); }
+	static FORCEINLINE FVector GetMovementSocketOffset() { return FVector::ZeroVector; }
+	static FORCEINLINE float GetStillFieldOfView() { return 104.9947f; }
+	static FORCEINLINE float GetMovementFieldOfView() { return 114.9947f; }
 };

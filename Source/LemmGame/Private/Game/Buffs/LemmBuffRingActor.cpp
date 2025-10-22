@@ -22,11 +22,12 @@ ALemmBuffRingActor::ALemmBuffRingActor()
 	{
 		StaticMeshComponent->SetStaticMesh(RingMesh);
 	}
+	StaticMeshComponent->CastShadow = false;
 
 	constexpr float DefaultSphereLineThickness(1.5f);
 	SphereComponent = CreateDefaultSubobject<USphereComponent>(SphereName);
 	SphereComponent->SetupAttachment(GetRootComponent());
-	SphereComponent->InitSphereRadius(89.99847f - 1.5f);
+	SphereComponent->InitSphereRadius(180.0184f - 1.5f);
 	SphereComponent->SetLineThickness(DefaultSphereLineThickness);
 	SphereComponent->ShapeColor = FColor(155, 135, 0);
 	SphereComponent->SetHiddenInGame(false);

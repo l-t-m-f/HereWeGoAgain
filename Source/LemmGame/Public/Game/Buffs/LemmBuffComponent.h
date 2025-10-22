@@ -9,20 +9,26 @@ USTRUCT(BlueprintType)
 struct FLemmSpeedBuffHeadFragment
 {
 	GENERATED_BODY()
-	
+
 	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly)
 	FGameplayTag BuffTag;
 
 	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly)
-	float MaxWalkSpeedBuff;
+	float MaxSpeedBuff;
 
-	FLemmSpeedBuffHeadFragment(const FGameplayTag InTag, const float InMaxWalkSpeedBuff)
-		: BuffTag(InTag), MaxWalkSpeedBuff(InMaxWalkSpeedBuff)
+	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly)
+	float BrakingDecelerationBuff;
+
+	FLemmSpeedBuffHeadFragment(const FGameplayTag InTag, const float InMaxWalkSpeedBuff, const float InBrakingDecelerationBuff)
+		: BuffTag(InTag)
+		, MaxSpeedBuff(InMaxWalkSpeedBuff)
+		, BrakingDecelerationBuff(InBrakingDecelerationBuff)
 	{
 	}
-	
+
 	FLemmSpeedBuffHeadFragment()
-		: MaxWalkSpeedBuff(0)
+		: MaxSpeedBuff(0)
+		, BrakingDecelerationBuff(0)
 	{
 	}
 };
@@ -31,7 +37,7 @@ USTRUCT(BlueprintType)
 struct FLemmSpeedBuff
 {
 	GENERATED_BODY()
-	
+
 	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly)
 	FLemmSpeedBuffHeadFragment HeadFragment;
 
@@ -39,11 +45,17 @@ struct FLemmSpeedBuff
 	float Duration;
 
 	FLemmSpeedBuff(const FGameplayTag InTag, const float InMaxWalkSpeedBuff, const float InDuration)
-		: HeadFragment(FLemmSpeedBuffHeadFragment(InTag, InMaxWalkSpeedBuff))
+		: HeadFragment(FLemmSpeedBuffHeadFragment(InTag, InMaxWalkSpeedBuff, 0))
 		, Duration(InDuration)
 	{
 	}
-	
+
+	FLemmSpeedBuff(const FGameplayTag InTag, const float InMaxWalkSpeedBuff, const float InMaxAccelerationSpeedBuff, const float InDuration)
+		: HeadFragment(FLemmSpeedBuffHeadFragment(InTag, InMaxWalkSpeedBuff, InMaxAccelerationSpeedBuff))
+		, Duration(InDuration)
+	{
+	}
+
 	FLemmSpeedBuff()
 		: HeadFragment(FLemmSpeedBuffHeadFragment())
 		, Duration(0)
@@ -71,5 +83,5 @@ public:
 	virtual void BeginPlay() override;
 
 private:
-	void ClearBuff(const FLemmSpeedBuffHeadFragment SpeedBuff);
+	void ClearSpeedBuff(const FLemmSpeedBuffHeadFragment SpeedBuff);
 };

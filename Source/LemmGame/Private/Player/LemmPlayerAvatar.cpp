@@ -41,9 +41,12 @@ ALemmPlayerAvatar::ALemmPlayerAvatar()
 	SpringArmComponent = CreateDefaultSubobject<USpringArmComponent>(SpringArmName);
 	SpringArmComponent->SetupAttachment(GetRootComponent());
 	SpringArmComponent->bUsePawnControlRotation = true;
+	SpringArmComponent->TargetArmLength = 219.9475f;
+	SpringArmComponent->SocketOffset = ALemmPlayerAvatar::GetStillSocketOffset();
 
 	CameraComponent = CreateDefaultSubobject<UCameraComponent>(CameraName);
 	CameraComponent->SetupAttachment(SpringArmComponent, SpringArmComponent->GetAttachSocketName());
+	CameraComponent->SetFieldOfView(ALemmPlayerAvatar::GetStillFieldOfView());
 
 	StaticMeshComponent = CreateDefaultSubobject<UStaticMeshComponent>(StaticMeshName);
 	StaticMeshComponent->SetupAttachment(GetRootComponent());
@@ -73,7 +76,19 @@ void ALemmPlayerAvatar::BeginPlay()
 void ALemmPlayerAvatar::Tick(float DeltaSeconds)
 {
 	Super::Tick(DeltaSeconds);
-	UKismetSystemLibrary::PrintString(this, FString::Printf(TEXT("Walk speed: %.0f"), GetCharacterMovement()->MaxWalkSpeed), true, true, FLinearColor::Gray, 0.5f, FName(__func__));
+	const UCharacterMovementComponent* SuperCharacterMovement = Super::GetCharacterMovement();
+	UKismetSystemLibrary::PrintString(this, FString::Printf(TEXT("Fly speed: %.0f || Decel.: %.0f"), SuperCharacterMovement->MaxFlySpeed, SuperCharacterMovement->BrakingDecelerationFlying), true, true, FLinearColor::Gray, 0.5f, FName(__func__));
+
+	if (bMoveFiring == true)
+	{
+		CameraComponent->SetFieldOfView(UKismetMathLibrary::FInterpTo(CameraComponent->FieldOfView, GetMovementFieldOfView(), DeltaSeconds, .4f));
+		SpringArmComponent->SocketOffset = UKismetMathLibrary::VInterpTo(SpringArmComponent->SocketOffset, GetMovementSocketOffset(), DeltaSeconds, .4f);
+	}
+	else
+	{
+		CameraComponent->SetFieldOfView(UKismetMathLibrary::FInterpTo(CameraComponent->FieldOfView, GetStillFieldOfView(), DeltaSeconds, .4f));
+		SpringArmComponent->SocketOffset = UKismetMathLibrary::VInterpTo(SpringArmComponent->SocketOffset, GetStillSocketOffset(), DeltaSeconds, .4f);
+	}
 }
 
 void ALemmPlayerAvatar::SetupPlayerInputComponent(UInputComponent* PlayerInputComponent)
@@ -97,6 +112,8 @@ void ALemmPlayerAvatar::SetupPlayerInputComponent(UInputComponent* PlayerInputCo
 		}
 		EnhancedInputSubsystem->AddMappingContext(InputConfig->GetGameControls(), 0);
 		EnhancedPlayerInputComponent->BindAction(InputConfig->FindNativeInputActionForTag(LemmTags::InputTag_Move), ETriggerEvent::Triggered, this, &ALemmPlayerAvatar::MoveAction);
+		EnhancedPlayerInputComponent->BindAction(InputConfig->FindNativeInputActionForTag(LemmTags::InputTag_Move), ETriggerEvent::Canceled, this, &ALemmPlayerAvatar::StopMoveAction);
+		EnhancedPlayerInputComponent->BindAction(InputConfig->FindNativeInputActionForTag(LemmTags::InputTag_Move), ETriggerEvent::Completed, this, &ALemmPlayerAvatar::StopMoveAction);
 		EnhancedPlayerInputComponent->BindAction(InputConfig->FindNativeInputActionForTag(LemmTags::InputTag_Look), ETriggerEvent::Triggered, this, &ALemmPlayerAvatar::LookAction);
 		EnhancedPlayerInputComponent->BindAction(InputConfig->FindNativeInputActionForTag(LemmTags::InputTag_Delevate), ETriggerEvent::Triggered, this, &ALemmPlayerAvatar::DelevateAction);
 		EnhancedPlayerInputComponent->BindAction(InputConfig->FindNativeInputActionForTag(LemmTags::InputTag_MagicCast), ETriggerEvent::Triggered, this, &ALemmPlayerAvatar::MagicCastAction);
@@ -113,6 +130,13 @@ void ALemmPlayerAvatar::MoveAction(const FInputActionValue& InputActionValue)
 	const FVector2D Vector2DValue = InputActionValue.Get<FVector2D>();
 	AddMovementInput(UKismetMathLibrary::Quat_VectorForward(GetControlRotation().Quaternion()), Vector2DValue.X);
 	AddMovementInput(UKismetMathLibrary::Quat_VectorRight(GetControlRotation().Quaternion()), Vector2DValue.Y);
+	bMoveFiring = true;
+}
+
+
+void ALemmPlayerAvatar::StopMoveAction(const FInputActionValue& InputActionValue)
+{
+	bMoveFiring = false;
 }
 
 void ALemmPlayerAvatar::LookAction(const FInputActionValue& InputActionValue)
