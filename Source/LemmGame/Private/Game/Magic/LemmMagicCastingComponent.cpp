@@ -1,16 +1,25 @@
 ﻿#include "Game/Magic/LemmMagicCastingComponent.h"
 
 #include "Game/Magic/LemmMagicAffectable.h"
-#include "Game/Magic/LemmMagicSpellBase.h"
-#include "Game/Magic/LemmMagicSpellLight.h"
+#include "Game/Magic/LemmMagicSpellSpades.h"
 #include "Kismet/KismetMathLibrary.h"
 #include "Kismet/KismetSystemLibrary.h"
 
 #include UE_INLINE_GENERATED_CPP_BY_NAME(LemmMagicCastingComponent)
 
-ULemmMagicCastingComponent::ULemmMagicCastingComponent()
+ULemmMagicCastingComponent::ULemmMagicCastingComponent() {}
+
+void ULemmMagicCastingComponent::BeginPlay()
 {
-	NextSpell = NewObject<ULemmMagicSpellLight>(this, FName("MagicSpell_Light"));
+	Super::BeginPlay();
+
+	SetNextSpellMagic(ULemmMagicSpellSpades::StaticClass());
+}
+
+void ULemmMagicCastingComponent::SetNextSpellMagic(const TSubclassOf<ULemmMagicSpellBase> SpellClass)
+{
+	NextSpell = NewObject<ULemmMagicSpellBase>(this, SpellClass, FName(SpellClass->GetName()));
+	NextSpell->SetCastSource(GetOwner());
 }
 
 void ULemmMagicCastingComponent::TryCastNextSpell()

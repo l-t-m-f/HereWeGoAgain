@@ -2,6 +2,8 @@
 
 #include "LemmMagicAffectable.generated.h"
 
+class ULemmMagicSpellBase;
+
 UINTERFACE(Blueprintable)
 class LEMMGAME_API ULemmMagicAffectable : public UInterface
 {

@@ -7,13 +7,17 @@ class ULemmMagicSpellBase : public UObject
 {
 	GENERATED_BODY()
 
+	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, meta=(AllowPrivateAccess = true))
+	TObjectPtr<AActor> CastSource;
+
 public:
 	ULemmMagicSpellBase();
 
-	virtual void	  DoSpellEffect();
+	AActor*		 GetCastSource();
+	void SetCastSource(AActor *InActor);
+	virtual void DoSpellEffect(AActor* Source, APawn* Target);
 
 protected:
-
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, meta = (AllowPrivateAccess = true))
 	float SpellCastTime;
 

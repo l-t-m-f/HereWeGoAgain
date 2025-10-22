@@ -15,8 +15,10 @@ const TCHAR* ALemmPickupBase::BaseMeshRef(TEXT("/Script/Engine.StaticMesh'/Engin
 
 #include UE_INLINE_GENERATED_CPP_BY_NAME(LemmPickupBase)
 
-ALemmPickupBase::ALemmPickupBase()
+ALemmPickupBase::ALemmPickupBase() : bRotatePickup(false)
 {
+	PrimaryActorTick.bCanEverTick = true;
+	
 	constexpr float DefaultLineThickness(2.f);
 	constexpr float DefaultSphereRadius(32.f);
 	SphereComponent = CreateDefaultSubobject<USphereComponent>(SphereName);
@@ -50,6 +52,14 @@ ALemmPickupBase::ALemmPickupBase()
 	SphereComponent->OnComponentBeginOverlap.AddDynamic(this, &ALemmPickupBase::OnSphereBeginOverlap);
 }
 
+void ALemmPickupBase::Tick(float DeltaSeconds)
+{
+	Super::Tick(DeltaSeconds);
+	if (bRotatePickup == true)
+	{
+		StaticMeshComponent->AddRelativeRotation(FRotator(0.f, 0.25f, 0.f));
+	}
+}
 void ALemmPickupBase::OnSphereBeginOverlap(UPrimitiveComponent* OverlappedComponent, AActor* OtherActor, UPrimitiveComponent* OtherComp, int32 OtherBodyIndex, bool bFromSweep, const FHitResult& SweepResult)
 {
 	if (IsValid(Cast<APawn>(OtherActor)) == true)
@@ -67,8 +77,8 @@ void ALemmPickupBase::TryBeginInteract_Implementation(AActor* InSource)
 {
 	if (CanInteract() == true)
 	{
-		Execute_BeginInteract(this);
-		Execute_EndInteract(this);
+		Execute_BeginInteract(this, InSource);
+		Execute_EndInteract(this, InSource);
 		K2_DoBlueprintDecorativeEffect();
 	}
 }
@@ -78,12 +88,17 @@ void ALemmPickupBase::TryCancelInteract_Implementation(AActor* InSource)
 	ILemmInteractible::TryCancelInteract_Implementation(InSource);
 }
 
-void ALemmPickupBase::BeginInteract_Implementation()
+void ALemmPickupBase::BeginInteract_Implementation(AActor* InSource)
 {
 	UKismetSystemLibrary::PrintString(this, FString::Printf(TEXT("Collected pickup!")), true, true, FLinearColor(.5f, .66f, .66f), 3.5f, FName(__func__));
 }
 
-void ALemmPickupBase::EndInteract_Implementation()
+void ALemmPickupBase::EndInteract_Implementation(AActor* InSource)
 {
 	Destroy();
+}
+
+void ALemmPickupBase::SetRotatePickup(const bool bInState)
+{
+	bRotatePickup = bInState;
 }

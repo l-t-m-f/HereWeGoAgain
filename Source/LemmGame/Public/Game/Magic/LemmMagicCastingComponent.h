@@ -27,7 +27,9 @@ class ULemmMagicCastingComponent : public UActorComponent
 public:
 	ULemmMagicCastingComponent();
 
-public:
+virtual void BeginPlay() override;
+	
+	void SetNextSpellMagic(const TSubclassOf<ULemmMagicSpellBase> SpellClass);
 	void SetOwningPawn(APawn *InPawn);
 	
 	void TryCastNextSpell();

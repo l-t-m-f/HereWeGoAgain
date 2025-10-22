@@ -23,8 +23,8 @@ protected:
 	virtual bool CanInteract() const = 0;
 
 	UFUNCTION(BlueprintNativeEvent)
-	void BeginInteract();
+	void BeginInteract(AActor* InSource);
 
 	UFUNCTION(BlueprintNativeEvent)
-	void EndInteract();
+	void EndInteract(AActor* InSource);
 };

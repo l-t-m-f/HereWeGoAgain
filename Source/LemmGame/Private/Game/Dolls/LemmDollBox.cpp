@@ -1,7 +1,7 @@
 ﻿#include "Game/Dolls/LemmDollBox.h"
 
 #include "Game/Dolls/LemmCharacterDoll.h"
-#include "Game/Magic/LemmMagicSpellLight.h"
+#include "Game/Magic/LemmMagicSpellSpades.h"
 #include "Kismet/GameplayStatics.h"
 
 #include UE_INLINE_GENERATED_CPP_BY_NAME(LemmDollBox)
@@ -39,11 +39,11 @@ void ALemmDollBox::RequestNewPawn()
 
 void ALemmDollBox::BeginReceiveMagic_Implementation(ULemmMagicSpellBase* Spell)
 {
-	if (Spell->IsA(ULemmMagicSpellLight::StaticClass()) == true)
-	{
+	// if (Spell->IsA(ULemmMagicSpellSpades::StaticClass()) == true)
+	// {
 		K2_DoOnMagicAffectedBlueprintDecorativeEffect();
 		RequestNewPawn();
-	}
+	// }
 }
 
 void ALemmDollBox::EndReceiveMagic_Implementation() {}

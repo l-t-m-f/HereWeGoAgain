@@ -23,6 +23,9 @@ class ALemmPickupBase : public AActor, public ILemmInteractible
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, meta = (AllowPrivateAccess = true))
 	TObjectPtr<UStaticMeshComponent> StaticMeshComponent;
 
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, meta=(AllowPrivateAccess = true))
+	bool bRotatePickup;
+
 public:
 	ALemmPickupBase();
 
@@ -34,6 +37,8 @@ public:
 #endif
 
 	static const TCHAR* BaseMeshRef;
+
+	virtual void Tick(float DeltaSeconds) override;
 
 	UFUNCTION(BlueprintImplementableEvent)
 	void K2_DoBlueprintDecorativeEffect();
@@ -50,8 +55,12 @@ public:
 	void TryCancelInteract_Implementation(AActor* InSource) override;
 
 protected:
-	void BeginInteract_Implementation() override;
-	void EndInteract_Implementation() override;
+	void BeginInteract_Implementation(AActor* InSource) override;
+	void EndInteract_Implementation(AActor* InSource) override;
 
 	/* ILemmInteractible ends. */
+
+	void SetRotatePickup(bool bInState);
+	
+	FORCEINLINE UStaticMeshComponent* GetStaticMeshComponent() const { return StaticMeshComponent; }
 };

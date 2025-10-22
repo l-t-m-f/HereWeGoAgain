@@ -11,7 +11,16 @@ ULemmMagicSpellBase::ULemmMagicSpellBase()
 {
 }
 
-void ULemmMagicSpellBase::DoSpellEffect()
+AActor* ULemmMagicSpellBase::GetCastSource()
+{
+	return CastSource;
+}
+void ULemmMagicSpellBase::SetCastSource(AActor* InActor)
+{
+	CastSource = InActor;
+}
+
+void ULemmMagicSpellBase::DoSpellEffect(AActor *Source, APawn *Target)
 {
 	UKismetSystemLibrary::PrintWarning(FString::Printf(TEXT("Using base magic spell!")));
 }
