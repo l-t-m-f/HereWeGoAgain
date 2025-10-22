@@ -1,4 +1,4 @@
-﻿#include "Game/LemmBuffComponent.h"
+﻿#include "Game/Buffs/LemmBuffComponent.h"
 
 #include "GameFramework/CharacterMovementComponent.h"
 #include "Kismet/KismetSystemLibrary.h"

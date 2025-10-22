@@ -4,7 +4,7 @@
 #include "Components/CapsuleComponent.h"
 #include "EnhancedInputComponent.h"
 #include "EnhancedInputSubsystems.h"
-#include "Game/LemmBuffComponent.h"
+#include "Game/Buffs/LemmBuffComponent.h"
 #include "Game/Magic/LemmMagicCastingComponent.h"
 #include "GameFramework/CharacterMovementComponent.h"
 #include "GameFramework/SpringArmComponent.h"

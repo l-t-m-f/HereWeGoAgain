@@ -1,8 +1,8 @@
-﻿#include "Game/LemmBuffRingActor.h"
+﻿#include "Game/Buffs/LemmBuffRingActor.h"
 
 #include "Components/ArrowComponent.h"
 #include "Components/SphereComponent.h"
-#include "Game/LemmBuffComponent.h"
+#include "Game/Buffs/LemmBuffComponent.h"
 #include "Kismet/KismetSystemLibrary.h"
 #include "Player/LemmPlayerAvatar.h"
 

@@ -1,4 +1,4 @@
-﻿#include "Game/LemmPickupBase.h"
+﻿#include "Game/Pickups/LemmPickupBase.h"
 
 #include "Components/ArrowComponent.h"
 #include "Components/SphereComponent.h"
