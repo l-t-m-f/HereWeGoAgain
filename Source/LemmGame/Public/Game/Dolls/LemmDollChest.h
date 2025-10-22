@@ -22,6 +22,8 @@ public:
 	static FName StaticMeshName;
 	static FName BoxName;
 
-	static const TCHAR *ChestMeshRef;
+	UFUNCTION()
+	void OnCollectionAreaBeginOverlap(UPrimitiveComponent* OverlappedComponent, AActor* OtherActor, UPrimitiveComponent* OtherComp, int32 OtherBodyIndex, bool bFromSweep, const FHitResult& SweepResult);
+	
 	
 };
