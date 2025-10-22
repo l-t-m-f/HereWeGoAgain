@@ -1,8 +1,8 @@
 ﻿#include "Game/Dolls/LemmDollBehaviorDig.h"
 
 #include "Components/CapsuleComponent.h"
+#include "Game/Destruction/LemmDestructibleDynamicMeshActor.h"
 #include "Game/Dolls/LemmCharacterDoll.h"
-#include "Game/LemmDestructibleMeshActor.h"
 #include "Kismet/KismetMathLibrary.h"
 #include "Kismet/KismetSystemLibrary.h"
 
@@ -59,13 +59,12 @@ void ULemmDollBehaviorDig::TryConnectDig()
 	FHitResult		Hit;
 	if (UKismetSystemLibrary::SphereTraceSingleForObjects(this, TraceStart, TraceEnd, 30.f, ObjectTypes, false, IgnoreList, EDrawDebugTrace::ForDuration, Hit, true, FLinearColor(0, .4f, 0), FLinearColor(0, .7f, .1f), ConnectTraceDuration) == true)
 	{
-		if (ALemmDestructibleMeshActor* Destructible = Cast<ALemmDestructibleMeshActor>(Hit.GetActor()))
+		if (Hit.GetActor()->Implements<ULemmDestructible>() == true)
 		{
-			const UDynamicMeshComponent* MeshComp = Destructible->GetDynamicMeshComponent();
-			const FVector RelativeHit = MeshComp->GetComponentTransform().InverseTransformPosition(Hit.ImpactPoint);
+			const FVector RelativeHit = Hit.GetActor()->GetActorTransform().InverseTransformPosition(Hit.ImpactPoint);
 			UKismetSystemLibrary::PrintString(this, FString::Printf(TEXT("ImpactPoint: %s"), *Hit.ImpactPoint.ToCompactString()), true, true, FLinearColor(.5f, .5f, 1.f), 3.5f, FName("DigImpactPoint"));
 			UKismetSystemLibrary::PrintString(this, FString::Printf(TEXT("RelativeHit: %s"), *RelativeHit.ToCompactString()), true, true, FLinearColor(0.f, 1.f, 1.f), 3.5f, FName("DigRelativeHit"));
-			Destructible->CarveHole(RelativeHit);
+			ILemmDestructible::Execute_ApplyDestructionAtLocation(Hit.GetActor(), RelativeHit);
 		}
 	}
 }

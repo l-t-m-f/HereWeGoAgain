@@ -13,7 +13,7 @@ void ULemmMagicCastingComponent::BeginPlay()
 {
 	Super::BeginPlay();
 
-	SetNextSpellMagic(ULemmMagicSpellSpades::StaticClass());
+	SetNextSpellMagic(ULemmMagicCastingComponent::GetDefaultMagic());
 }
 
 void ULemmMagicCastingComponent::SetNextSpellMagic(const TSubclassOf<ULemmMagicSpellBase> SpellClass)
