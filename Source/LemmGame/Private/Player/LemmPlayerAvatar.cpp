@@ -16,10 +16,10 @@
 
 #include UE_INLINE_GENERATED_CPP_BY_NAME(LemmPlayerAvatar)
 
-FName		 ALemmPlayerAvatar::SpringArmName("CameraBoom");
-FName		 ALemmPlayerAvatar::CameraName("GameCam");
-FName		 ALemmPlayerAvatar::MagicCastingName("MagicCasting");
-FName		 ALemmPlayerAvatar::BuffName("Buffs");
+FName ALemmPlayerAvatar::SpringArmName("CameraBoom");
+FName ALemmPlayerAvatar::CameraName("GameCam");
+FName ALemmPlayerAvatar::MagicCastingName("MagicCasting");
+FName ALemmPlayerAvatar::BuffName("Buffs");
 
 ALemmPlayerAvatar::ALemmPlayerAvatar()
 {
@@ -108,11 +108,11 @@ void ALemmPlayerAvatar::SetupPlayerInputComponent(UInputComponent* PlayerInputCo
 		EnhancedPlayerInputComponent->BindAction(InputConfig->FindNativeInputActionForTag(LemmTags::InputTag_Move), ETriggerEvent::Canceled, this, &ALemmPlayerAvatar::StopMoveAction);
 		EnhancedPlayerInputComponent->BindAction(InputConfig->FindNativeInputActionForTag(LemmTags::InputTag_Move), ETriggerEvent::Completed, this, &ALemmPlayerAvatar::StopMoveAction);
 		EnhancedPlayerInputComponent->BindAction(InputConfig->FindNativeInputActionForTag(LemmTags::InputTag_Look), ETriggerEvent::Triggered, this, &ALemmPlayerAvatar::LookAction);
-		EnhancedPlayerInputComponent->BindAction(InputConfig->FindNativeInputActionForTag(LemmTags::InputTag_Delevate), ETriggerEvent::Triggered, this, &ALemmPlayerAvatar::DelevateAction);
+		EnhancedPlayerInputComponent->BindAction(InputConfig->FindNativeInputActionForTag(LemmTags::InputTag_Elevate), ETriggerEvent::Triggered, this, &ALemmPlayerAvatar::ElevateAction);
 		EnhancedPlayerInputComponent->BindAction(InputConfig->FindNativeInputActionForTag(LemmTags::InputTag_MagicCast), ETriggerEvent::Triggered, this, &ALemmPlayerAvatar::MagicCastAction);
 		EnhancedPlayerInputComponent->BindAction(InputConfig->FindNativeInputActionForTag(LemmTags::InputTag_Hop), ETriggerEvent::Triggered, this, &ALemmPlayerAvatar::HopAction);
 		EnhancedPlayerInputComponent->BindAction(InputConfig->FindNativeInputActionForTag(LemmTags::InputTag_Dash), ETriggerEvent::Triggered, this, &ALemmPlayerAvatar::DashAction);
-		EnhancedPlayerInputComponent->BindAction(InputConfig->FindNativeInputActionForTag(LemmTags::InputTag_SpeedUp), ETriggerEvent::Triggered, this, &ALemmPlayerAvatar::BeginSpeedUpAction);
+		EnhancedPlayerInputComponent->BindAction(InputConfig->FindNativeInputActionForTag(LemmTags::InputTag_SpeedUp), ETriggerEvent::Started, this, &ALemmPlayerAvatar::BeginSpeedUpAction);
 		EnhancedPlayerInputComponent->BindAction(InputConfig->FindNativeInputActionForTag(LemmTags::InputTag_SpeedUp), ETriggerEvent::Completed, this, &ALemmPlayerAvatar::EndSpeedUpAction);
 		EnhancedPlayerInputComponent->BindAction(InputConfig->FindNativeInputActionForTag(LemmTags::InputTag_SpeedUp), ETriggerEvent::Canceled, this, &ALemmPlayerAvatar::EndSpeedUpAction);
 	}
@@ -126,7 +126,6 @@ void ALemmPlayerAvatar::MoveAction(const FInputActionValue& InputActionValue)
 	bMoveFiring = true;
 }
 
-
 void ALemmPlayerAvatar::StopMoveAction(const FInputActionValue& InputActionValue)
 {
 	bMoveFiring = false;
@@ -139,9 +138,10 @@ void ALemmPlayerAvatar::LookAction(const FInputActionValue& InputActionValue)
 	AddControllerPitchInput(Vector2DValue.Y);
 }
 
-void ALemmPlayerAvatar::DelevateAction(const FInputActionValue& InputActionValue)
+void ALemmPlayerAvatar::ElevateAction(const FInputActionValue& InputActionValue)
 {
-	AddMovementInput(GetActorUpVector(), -1.f);
+	const float FloatValue = InputActionValue.Get<float>();
+	AddMovementInput(GetActorUpVector(), FloatValue);
 }
 
 void ALemmPlayerAvatar::MagicCastAction(const FInputActionValue& InputActionValue)
@@ -154,33 +154,32 @@ void ALemmPlayerAvatar::HopAction(const FInputActionValue& InputActionValue)
 	const FVector	UpVector = GetActorUpVector();
 	const FVector	ForwardVector = GetActorForwardVector();
 	FVector			Velocity = GetActorLocation();
-	constexpr float UpDist(240.f);
 	constexpr float ForwardDist(60.f);
-	Velocity += UpVector * UpDist + ForwardVector * ForwardDist;
+	Velocity += UpVector * ALemmPlayerAvatar::GetDefaultHopForce() + ForwardVector * ForwardDist;
 	GetCharacterMovement()->AddImpulse(Velocity, false);
 	UKismetSystemLibrary::PrintString(GetWorld(), FString::Printf(TEXT("Hop!")), true, true, FLinearColor(.65f, .7f, 1.f), 3.5f, FName(__func__));
 }
 
 void ALemmPlayerAvatar::DashAction(const FInputActionValue& InputActionValue)
 {
+	const FVector	UpVector = GetActorUpVector();
+	constexpr float UpDist(-120.f);
 	const FVector	ForwardVector = GetActorForwardVector();
-	constexpr float ForwardDist(320.f);
 	FVector			Velocity = GetActorLocation();
-	Velocity += ForwardVector * ForwardDist;
+	Velocity += UpVector * UpDist + ForwardVector * ALemmPlayerAvatar::GetDefaultDashForce();
 	GetCharacterMovement()->AddImpulse(Velocity, false);
 	UKismetSystemLibrary::PrintString(GetWorld(), FString::Printf(TEXT("Dash")), true, true, FLinearColor(.7f, .4f, .0f), 3.5f, FName(__func__));
 }
 
 void ALemmPlayerAvatar::BeginSpeedUpAction(const FInputActionValue& InputActionValue)
 {
-	UCharacterMovementComponent* SuperCharacterMovement = Super::GetCharacterMovement();
-	SuperCharacterMovement->MaxWalkSpeed = 250.f;
-	UKismetSystemLibrary::PrintString(GetWorld(), FString::Printf(TEXT("Begin Speed Up")), true, true, FLinearColor(.8f, .6f, .8f), 3.5f, FName(__func__));
+	ActiveBuff = BuffComponent->ApplySpeedBuff(FLemmSpeedBuff(LemmTags::BuffTag_SpeedUpAction, 155.f, 0.f, 1.f, true));
+	UKismetSystemLibrary::PrintString(GetWorld(), FString::Printf(TEXT("Begin Speed Up")), true, true, FLinearColor(.4f, .6f, .4f), 3.5f, FName(__func__));
 }
 
 void ALemmPlayerAvatar::EndSpeedUpAction(const FInputActionValue& InputActionValue)
 {
-	UCharacterMovementComponent* SuperCharacterMovement = Super::GetCharacterMovement();
-	SuperCharacterMovement->MaxWalkSpeed = 190.f;
-	UKismetSystemLibrary::PrintString(GetWorld(), FString::Printf(TEXT("Begin Speed Up")), true, true, FLinearColor(.4f, .6f, .4f), 3.5f, FName(__func__));
+	BuffComponent->ClearSpeedBuff(ActiveBuff);
+	ActiveBuff = FLemmSpeedBuffHeadFragment();
+	UKismetSystemLibrary::PrintString(GetWorld(), FString::Printf(TEXT("End Speed Up")), true, true, FLinearColor(.8f, .6f, .8f), 3.5f, FName(__func__));
 }

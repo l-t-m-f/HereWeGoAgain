@@ -6,14 +6,15 @@ namespace LemmTags
 {
 	UE_DEFINE_GAMEPLAY_TAG_COMMENT(InputTag_Move, "InputTag.Move", "Move input.");
 	UE_DEFINE_GAMEPLAY_TAG_COMMENT(InputTag_Look, "InputTag.Look", "Look input.");
-	UE_DEFINE_GAMEPLAY_TAG_COMMENT(InputTag_Delevate, "InputTag.Delevate", "Delevate input.");
+	UE_DEFINE_GAMEPLAY_TAG_COMMENT(InputTag_Elevate, "InputTag.Elevate", "Elevate input.");
 	UE_DEFINE_GAMEPLAY_TAG_COMMENT(InputTag_MagicCast, "InputTag.Magic", "Magic cast input.");
 	UE_DEFINE_GAMEPLAY_TAG_COMMENT(InputTag_Hop, "InputTag.Hop", "Hop input.");
 	UE_DEFINE_GAMEPLAY_TAG_COMMENT(InputTag_Dash, "InputTag.Dash", "Dash input.");
 	UE_DEFINE_GAMEPLAY_TAG_COMMENT(InputTag_SpeedUp, "InputTag.SpeedUp", "Speed Up input.");
 
 	UE_DEFINE_GAMEPLAY_TAG_COMMENT(BuffTag_RingMaxWalkSpeed, "BuffTag.RingMaxWalkSpeed", "Ring MaxWalkSpeed buff.");
-	
+	UE_DEFINE_GAMEPLAY_TAG_COMMENT(BuffTag_SpeedUpAction, "BuffTag.SpeedUpAction", "SpeedUpAction buff.");
+
 	FGameplayTag FindTagByString(const FString& TagString, bool bMatchPartialString)
 	{
 		const UGameplayTagsManager& Manager = UGameplayTagsManager::Get();

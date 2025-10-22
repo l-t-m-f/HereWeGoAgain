@@ -44,21 +44,30 @@ struct FLemmSpeedBuff
 	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly)
 	float Duration;
 
+	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly)
+	bool bInfinite;
+
 	FLemmSpeedBuff(const FGameplayTag InTag, const float InMaxWalkSpeedBuff, const float InDuration)
 		: HeadFragment(FLemmSpeedBuffHeadFragment(InTag, InMaxWalkSpeedBuff, 0))
-		, Duration(InDuration)
+		, Duration(InDuration), bInfinite(false)
 	{
 	}
 
 	FLemmSpeedBuff(const FGameplayTag InTag, const float InMaxWalkSpeedBuff, const float InMaxAccelerationSpeedBuff, const float InDuration)
 		: HeadFragment(FLemmSpeedBuffHeadFragment(InTag, InMaxWalkSpeedBuff, InMaxAccelerationSpeedBuff))
-		, Duration(InDuration)
+		, Duration(InDuration), bInfinite(false)
+	{
+	}
+
+	FLemmSpeedBuff(const FGameplayTag InTag, const float InMaxWalkSpeedBuff, const float InMaxAccelerationSpeedBuff, const float InDuration, const bool InInfinite)
+		: HeadFragment(FLemmSpeedBuffHeadFragment(InTag, InMaxWalkSpeedBuff, InMaxAccelerationSpeedBuff))
+		, Duration(InDuration), bInfinite(InInfinite)
 	{
 	}
 
 	FLemmSpeedBuff()
 		: HeadFragment(FLemmSpeedBuffHeadFragment())
-		, Duration(0)
+		, Duration(0), bInfinite(false)
 	{
 	}
 };
@@ -78,10 +87,9 @@ public:
 	ULemmBuffComponent();
 
 	UFUNCTION(BlueprintCallable)
-	void		 ApplySpeedBuff(const FLemmSpeedBuff& SpeedBuff);
+	FLemmSpeedBuffHeadFragment		 ApplySpeedBuff(const FLemmSpeedBuff& SpeedBuff);
 
 	virtual void BeginPlay() override;
 
-private:
 	void ClearSpeedBuff(const FLemmSpeedBuffHeadFragment SpeedBuff);
 };

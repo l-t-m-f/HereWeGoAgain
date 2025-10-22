@@ -8,16 +8,34 @@ ULemmBuffComponent::ULemmBuffComponent()
 	Buffs = TMap<FGameplayTag, FTimerHandle>();
 }
 
-void ULemmBuffComponent::ApplySpeedBuff(const FLemmSpeedBuff& SpeedBuff)
+FLemmSpeedBuffHeadFragment ULemmBuffComponent::ApplySpeedBuff(const FLemmSpeedBuff& SpeedBuff)
 {
-	RegisteredCharacterMovement->MaxFlySpeed += SpeedBuff.HeadFragment.MaxSpeedBuff;
-	RegisteredCharacterMovement->BrakingDecelerationFlying += SpeedBuff.HeadFragment.BrakingDecelerationBuff;
-	FTimerHandle   NewBuff = FTimerHandle();
 	FTimerManager& TimerManager = GetWorld()->GetTimerManager();
-	FTimerDelegate TimerDel;
-	TimerDel.BindUObject(this, &ULemmBuffComponent::ClearSpeedBuff, SpeedBuff.HeadFragment);
-	TimerManager.SetTimer(NewBuff, TimerDel, SpeedBuff.Duration, false);
+	if (FTimerHandle CurrentBuff = Buffs.FindRef(SpeedBuff.HeadFragment.BuffTag); TimerManager.IsTimerActive(CurrentBuff) == true)
+	{
+		if (SpeedBuff.bInfinite == false)
+		{
+			TimerManager.ClearTimer(CurrentBuff);
+		}
+	}
+	else
+	{
+		RegisteredCharacterMovement->MaxFlySpeed += SpeedBuff.HeadFragment.MaxSpeedBuff;
+		RegisteredCharacterMovement->BrakingDecelerationFlying += SpeedBuff.HeadFragment.BrakingDecelerationBuff;
+	}
+	FTimerHandle NewBuff = FTimerHandle();
+	if (SpeedBuff.bInfinite == false)
+	{
+		FTimerDelegate TimerDel;
+		TimerDel.BindUObject(this, &ULemmBuffComponent::ClearSpeedBuff, SpeedBuff.HeadFragment);
+		TimerManager.SetTimer(NewBuff, TimerDel, SpeedBuff.Duration, false);
+	}
+	else
+	{
+		TimerManager.SetTimer(NewBuff, FTimerDelegate(), 1.f, true);
+	}
 	Buffs.Add(SpeedBuff.HeadFragment.BuffTag, NewBuff);
+	return SpeedBuff.HeadFragment;
 }
 
 void ULemmBuffComponent::ClearSpeedBuff(const FLemmSpeedBuffHeadFragment SpeedBuff)
