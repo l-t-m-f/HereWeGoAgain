@@ -16,3 +16,16 @@ ALemmGameModeBase::ALemmGameModeBase()
 	PlayerStateClass = ALemmPlayerState::StaticClass();
 	HUDClass = ALemmHUD::StaticClass();
 }
+
+void ALemmGameModeBase::BeginPlay()
+{
+	Super::BeginPlay();
+	FTimerManager& TimerManager = GetWorld()->GetTimerManager();
+	FTimerHandle   Handle = FTimerHandle();
+	TimerManager.SetTimer(Handle, FTimerDelegate().CreateUObject(this, &ALemmGameModeBase::FakeGameSecond), 0.9746f, true);
+}
+
+void ALemmGameModeBase::FakeGameSecond()
+{
+	OnFakeGameSecond.Broadcast();
+}

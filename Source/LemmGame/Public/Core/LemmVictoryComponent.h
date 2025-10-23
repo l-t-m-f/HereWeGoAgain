@@ -8,10 +8,10 @@ class ULemmVictoryComponent : public UActorComponent
 	GENERATED_BODY()
 
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, meta = (AllowPrivateAccess = true))
-	int32 CollectedDolls;
+	int32 CollectedDollCount;
 
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, meta = (AllowPrivateAccess = true))
-	int32 LossDolls;
+	int32 LostDollCount;
 
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, meta = (AllowPrivateAccess = true))
 	int32 NeededToWin;
@@ -21,8 +21,11 @@ class ULemmVictoryComponent : public UActorComponent
 
 public:
 	ULemmVictoryComponent();
+	
+	void			  IncrementCollectedDollCount();
+	void			  IncrementLostDollCount();
 
-	void			  CollectDoll();
-
+	FORCEINLINE int32 GetCollectedDollCount() const { return CollectedDollCount; }
+	FORCEINLINE int32 GetLostDollCount() const { return LostDollCount; }
 	FORCEINLINE int32 GetTotalDolls() const { return TotalDolls; }
 };

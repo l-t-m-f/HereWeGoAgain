@@ -3,7 +3,6 @@
 #include "Components/BoxComponent.h"
 #include "Core/LemmGameStateBase.h"
 #include "Core/LemmUtilitiesLibrary.h"
-#include "Core/LemmVictoryComponent.h"
 #include "Game/Dolls/LemmCharacterDoll.h"
 
 FName ALemmDollChest::StaticMeshName("Root");
@@ -31,8 +30,7 @@ void ALemmDollChest::OnCollectionAreaBeginOverlap(UPrimitiveComponent* Overlappe
 	if (ALemmCharacterDoll* Doll = Cast<ALemmCharacterDoll>(OtherActor); IsValid(Doll) == true)
 	{
 		Doll->Destroy();
-		const ALemmGameStateBase* ProjectGameState = ULemmUtilitiesLibrary::GetProjectGameState(this);
-		ULemmVictoryComponent*	  VictoryComponent = ProjectGameState->GetComponentByClass<ULemmVictoryComponent>();
-		VictoryComponent->CollectDoll();
+		ALemmGameStateBase* ProjectGameState = ULemmUtilitiesLibrary::GetProjectGameState(this);
+		ProjectGameState->CollectDoll();
 	}
 }

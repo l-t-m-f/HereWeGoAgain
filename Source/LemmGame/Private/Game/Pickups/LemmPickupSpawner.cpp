@@ -56,7 +56,7 @@ void ALemmPickupSpawner::SpawnPickupInArea()
 	SpawnParams.SpawnCollisionHandlingOverride = ESpawnActorCollisionHandlingMethod::AlwaysSpawn;
 	GetWorld()->SpawnActor<ALemmPickupBase>(ALemmPickupCard::StaticClass(), Hit.ImpactPoint + FVector(0.f, 0.f, 200.f), FRotator::ZeroRotator, SpawnParams);
 	UKismetSystemLibrary::PrintString(this, FString::Printf(TEXT("New pickup spawned at %s!"), *Hit.ImpactPoint.ToCompactString()));
-	UKismetSystemLibrary::DrawDebugCircle(this, GetActorLocation(), AreaRadius, 12, FLinearColor(1.f, 1.f, 1.f), 2.5f, 5.f, FVector(1, 0, 0), FVector(0, 1, 0));
+	// UKismetSystemLibrary::DrawDebugCircle(this, GetActorLocation(), AreaRadius, 12, FLinearColor(1.f, 1.f, 1.f), 2.5f, 5.f, FVector(1, 0, 0), FVector(0, 1, 0));
 	FTimerManager& TimerManager = GetWorld()->GetTimerManager();
 	TimerManager.SetTimer(SpawnRoutine, FTimerDelegate().CreateUObject(this, &ALemmPickupSpawner::SpawnPickupInArea), FMath::RandRange(7.f, 9.f), false);
 }

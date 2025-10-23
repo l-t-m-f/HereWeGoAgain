@@ -10,3 +10,14 @@ ALemmGameStateBase::ALemmGameStateBase()
 {
 	VictoryComponent = CreateDefaultSubobject<ULemmVictoryComponent>(VictoryName);
 }
+
+void ALemmGameStateBase::CollectDoll()
+{
+	VictoryComponent->IncrementCollectedDollCount();
+	OnDollCollected.Broadcast(VictoryComponent->GetCollectedDollCount());
+}
+void ALemmGameStateBase::LoseDoll()
+{
+	VictoryComponent->IncrementLostDollCount();
+	OnDollLost.Broadcast(VictoryComponent->GetLostDollCount());
+}

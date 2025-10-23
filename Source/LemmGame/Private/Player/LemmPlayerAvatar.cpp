@@ -141,7 +141,8 @@ void ALemmPlayerAvatar::LookAction(const FInputActionValue& InputActionValue)
 void ALemmPlayerAvatar::ElevateAction(const FInputActionValue& InputActionValue)
 {
 	const float FloatValue = InputActionValue.Get<float>();
-	AddActorWorldOffset(UKismetMathLibrary::Quat_VectorUp(GetControlRotation().Quaternion()) * FloatValue * 6.f, true);
+	// The bellow works faster in Release build for some unholy reason...
+	AddActorWorldOffset(UKismetMathLibrary::Quat_VectorUp(GetControlRotation().Quaternion()) * FloatValue, true);
 }
 
 void ALemmPlayerAvatar::MagicCastAction(const FInputActionValue& InputActionValue)
