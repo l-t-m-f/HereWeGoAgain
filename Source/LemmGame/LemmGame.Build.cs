@@ -12,6 +12,7 @@ public class LemmGame : ModuleRules
 		PublicDependencyModuleNames.AddRange(["GameplayTags"]);
 		PublicDependencyModuleNames.AddRange(["AIModule", "StateTreeModule", "GameplayStateTreeModule", "NavigationSystem"]);
 		PublicDependencyModuleNames.AddRange(["GeometryFramework", "GeometryScriptingCore"]);
+		PublicDependencyModuleNames.AddRange(["UMG"]);
 		PrivateDependencyModuleNames.AddRange([]);
 		
 	}
