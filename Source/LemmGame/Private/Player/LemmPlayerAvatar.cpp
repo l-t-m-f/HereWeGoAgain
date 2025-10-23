@@ -141,7 +141,7 @@ void ALemmPlayerAvatar::LookAction(const FInputActionValue& InputActionValue)
 void ALemmPlayerAvatar::ElevateAction(const FInputActionValue& InputActionValue)
 {
 	const float FloatValue = InputActionValue.Get<float>();
-	AddMovementInput(GetActorUpVector(), FloatValue);
+	AddActorWorldOffset(UKismetMathLibrary::Quat_VectorUp(GetControlRotation().Quaternion()) * FloatValue * 6.f, true);
 }
 
 void ALemmPlayerAvatar::MagicCastAction(const FInputActionValue& InputActionValue)
