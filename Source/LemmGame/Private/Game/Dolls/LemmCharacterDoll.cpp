@@ -17,7 +17,7 @@ ALemmCharacterDoll::ALemmCharacterDoll()
 	, RoamingDirection(FVector::ZeroVector)
 {
 	UCapsuleComponent* SuperCapsule = Super::GetCapsuleComponent();
-	SuperCapsule->SetHiddenInGame(false);
+	SuperCapsule->SetHiddenInGame(true);
 	SuperCapsule->ShapeColor = FColor::Green;
 	SuperCapsule->SetCollisionResponseToChannel(ECC_GameTraceChannel1, ECR_Overlap);
 
@@ -30,11 +30,14 @@ ALemmCharacterDoll::ALemmCharacterDoll()
 #endif
 
 	UCharacterMovementComponent* SuperCharacterMovement = Super::GetCharacterMovement();
+	SuperCharacterMovement->GravityScale = 0.802144f;
 	SuperCharacterMovement->bOrientRotationToMovement = true;
 	SuperCharacterMovement->bCanWalkOffLedges = true;
 	SuperCharacterMovement->MaxWalkSpeed = GetDefaultMaxWalkSpeed();
 	SuperCharacterMovement->LedgeCheckThreshold = GetDefaultLedgeCheckThreshold();
 	SuperCharacterMovement->SetWalkableFloorAngle(65.f);
+	SuperCharacterMovement->RotationRate = FRotator(0.f, 0.f, 279.98575f);
+	SuperCharacterMovement->AvoidanceConsiderationRadius = 118.004765f;
 
 	NavigationInvokerComponent = CreateDefaultSubobject<UNavigationInvokerComponent>(NavigationInvokerName);
 
@@ -42,6 +45,12 @@ ALemmCharacterDoll::ALemmCharacterDoll()
 	AIControllerClass = ALemmDollAIController::StaticClass();
 }
 
+void ALemmCharacterDoll::OnConstruction(const FTransform& Transform)
+{
+	Super::OnConstruction(Transform);
+	UCharacterMovementComponent* SuperCharacterMovement = Super::GetCharacterMovement();
+	SuperCharacterMovement->SetAvoidanceEnabled(true);
+}
 void ALemmCharacterDoll::BeginPlay()
 {
 	Super::BeginPlay();
@@ -71,7 +80,7 @@ void ALemmCharacterDoll::BeginReceiveMagic_Implementation(ULemmMagicSpellBase* S
 	ILemmMagicAffectable::BeginReceiveMagic_Implementation(Spell);
 
 	Spell->DoSpellEffect(Spell->GetCastSource(), this);
-	
+
 	UKismetSystemLibrary::PrintString(this, FString::Printf(TEXT("Doll hit with magic!")), true, true, FLinearColor(.44f, .9f, .1f), 3.5f, FName(__func__));
 }
 

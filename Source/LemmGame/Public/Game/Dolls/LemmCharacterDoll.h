@@ -28,6 +28,7 @@ public:
 
 	static FName NavigationInvokerName;
 
+	virtual void OnConstruction(const FTransform& Transform) override;
 	virtual void BeginPlay() override;
 	virtual void Tick(float DeltaSeconds) override;
 
@@ -41,6 +42,6 @@ public:
 	
 	/* */
 	
-	static FORCEINLINE float GetDefaultMaxWalkSpeed() { return 144.384f; }
+	static FORCEINLINE float GetDefaultMaxWalkSpeed() { return 44.384f; }
 	static FORCEINLINE float GetDefaultLedgeCheckThreshold() { return 4124.9865f; }
 };
