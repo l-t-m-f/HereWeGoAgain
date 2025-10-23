@@ -16,9 +16,12 @@ class ALemmCharacterDoll : public ACharacter, public ILemmMagicAffectable
 
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, meta=(AllowPrivateAccess = true))
 	TObjectPtr<UNavigationInvokerComponent> NavigationInvokerComponent;
-
+	
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, meta=(AllowPrivateAccess = true))
-	FVector ContinuousMoveVector;
+	bool bRoamingEnabled;
+	
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, meta=(AllowPrivateAccess = true))
+	FVector RoamingDirection;
 	
 public:
 	ALemmCharacterDoll();
@@ -28,7 +31,8 @@ public:
 	virtual void BeginPlay() override;
 	virtual void Tick(float DeltaSeconds) override;
 
-	void SetContinuousMoveVector(FVector InValue);
+	void SetRoamingDirection(FVector InValue);
+	void SetRoamingEnabled(bool bInState);
 
 	/* ILemmMagicAffectable */
 

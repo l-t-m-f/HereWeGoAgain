@@ -13,14 +13,15 @@ class ULemmDollBehaviorRoam : public ULemmDollBehaviorBase
 	GENERATED_BODY()
 
 	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, meta = (AllowPrivateAccess = true))
-	FVector Destination;
+	FRotator Destination;
 
-	FDelegateHandle OnRoamRequestFinishedDelegate;
+	FDelegateHandle OnOwningDollLandedDelegate;
 	
 public:
 	ULemmDollBehaviorRoam();
+	
+	virtual void		 UnregisterBehavior() override;
 
-	virtual void UnregisterBehavior() override;
 	virtual void RegisterBehavior(ALemmCharacterDoll* InDoll) override;
 
 	void OnRoamRequestFinished(FAIRequestID FaiRequestID, const FPathFollowingResult& PathFollowingResult);

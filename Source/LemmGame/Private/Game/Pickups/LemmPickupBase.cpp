@@ -3,6 +3,7 @@
 #include "Components/ArrowComponent.h"
 #include "Components/SphereComponent.h"
 #include "Kismet/KismetSystemLibrary.h"
+#include "Player/LemmPlayerAvatar.h"
 
 FName ALemmPickupBase::SphereName("Root");
 FName ALemmPickupBase::StaticMeshName("Mesh");
@@ -16,7 +17,8 @@ const TCHAR* ALemmPickupBase::BaseMeshRef(TEXT("/Script/Engine.StaticMesh'/Engin
 #include UE_INLINE_GENERATED_CPP_BY_NAME(LemmPickupBase)
 
 ALemmPickupBase::ALemmPickupBase()
-	: bRotatePickup(false), RotationRate(0.f)
+	: bRotatePickup(false)
+	, RotationRate(0.f)
 {
 	PrimaryActorTick.bCanEverTick = true;
 
@@ -66,7 +68,7 @@ void ALemmPickupBase::Tick(float DeltaSeconds)
 }
 void ALemmPickupBase::OnSphereBeginOverlap(UPrimitiveComponent* OverlappedComponent, AActor* OtherActor, UPrimitiveComponent* OtherComp, int32 OtherBodyIndex, bool bFromSweep, const FHitResult& SweepResult)
 {
-	if (IsValid(Cast<APawn>(OtherActor)) == true)
+	if (IsValid(Cast<ALemmPlayerAvatar>(OtherActor)) == true)
 	{
 		Execute_TryBeginInteract(this, OtherActor);
 	}
@@ -109,6 +111,5 @@ void ALemmPickupBase::SetRotatePickup(const bool bInState)
 
 void ALemmPickupBase::SetRotationRate(float InValue)
 {
-	RotationRate = InValue;	
+	RotationRate = InValue;
 }
-

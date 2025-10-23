@@ -53,20 +53,17 @@ bool ULemmMagicCastingComponent::CanCastNextSpell() const
 
 void ULemmMagicCastingComponent::TryConnectNextSpell()
 {
-	const UWorld*				World = GetWorld();
-	FCollisionObjectQueryParams Params = FCollisionObjectQueryParams();
-	Params.AddObjectTypesToQuery(ECC_GameTraceChannel1);
-	Params.AddObjectTypesToQuery(ECC_Pawn);
-	if (FHitResult Hit; World->LineTraceSingleByObjectType(Hit, SpellStart, SpellEnd, Params) == true && Hit.bBlockingHit == true)
+	TArray<TEnumAsByte<EObjectTypeQuery>> ObjectTypes = TArray<TEnumAsByte<EObjectTypeQuery>>();
+	TArray<AActor*>						  IgnoreList = TArray<AActor*>();
+	ObjectTypes.Add(EObjectTypeQuery::ObjectTypeQuery3);
+	FHitResult Hit;
+	if (UKismetSystemLibrary::SphereTraceSingleForObjects(this, SpellStart, SpellEnd, 50.f, ObjectTypes, false, IgnoreList, EDrawDebugTrace::ForDuration, Hit, true, FLinearColor(.1f, .4f, .4f), FLinearColor(1.f, .5f, .5f), .5f) == true)
 	{
 		if (Hit.GetActor()->Implements<ULemmMagicAffectable>() == false)
 		{
 			return;
 		}
-		constexpr float ConnectTraceThickness(4.f);
-		constexpr float ConnectTraceDuration(.33f);
-		DrawDebugLine(GetWorld(), SpellStart, SpellEnd, FColor::Green, false, ConnectTraceDuration, false, ConnectTraceThickness);
-		UKismetSystemLibrary::PrintString(World, FString::Printf(TEXT("Magic connected!")), true, true, FLinearColor(.15f, 1.f, .4f), 3.5f, FName(__func__));
+		UKismetSystemLibrary::PrintString(GetWorld(), FString::Printf(TEXT("Magic connected!")), true, true, FLinearColor(.15f, 1.f, .4f), 3.5f, FName(__func__));
 		ILemmMagicAffectable::Execute_BeginReceiveMagic(Hit.GetActor(), NextSpell);
 	}
 }

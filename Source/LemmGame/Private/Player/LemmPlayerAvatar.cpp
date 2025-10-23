@@ -70,7 +70,7 @@ void ALemmPlayerAvatar::Tick(float DeltaSeconds)
 {
 	Super::Tick(DeltaSeconds);
 	const UCharacterMovementComponent* SuperCharacterMovement = Super::GetCharacterMovement();
-	UKismetSystemLibrary::PrintString(this, FString::Printf(TEXT("Fly speed: %.0f || Decel.: %.0f"), SuperCharacterMovement->MaxFlySpeed, SuperCharacterMovement->BrakingDecelerationFlying), true, false, FLinearColor::Gray, 0.5f, FName(__func__));
+	UKismetSystemLibrary::PrintString(this, FString::Printf(TEXT("Fly speed: %.0f || Decel.: %.0f || HVel.: %.0f"), SuperCharacterMovement->MaxFlySpeed, SuperCharacterMovement->BrakingDecelerationFlying, FVector(GetVelocity().X, GetVelocity().Y, 0.f).Length()), true, false, FLinearColor::Gray, 0.5f, FName(__func__));
 
 	if (bMoveFiring == true)
 	{

@@ -13,7 +13,8 @@
 FName ALemmCharacterDoll::NavigationInvokerName("NavInvoker");
 
 ALemmCharacterDoll::ALemmCharacterDoll()
-	: ContinuousMoveVector(FVector::ZeroVector)
+	: bRoamingEnabled(false)
+	, RoamingDirection(FVector::ZeroVector)
 {
 	UCapsuleComponent* SuperCapsule = Super::GetCapsuleComponent();
 	SuperCapsule->SetHiddenInGame(false);
@@ -50,12 +51,19 @@ void ALemmCharacterDoll::BeginPlay()
 void ALemmCharacterDoll::Tick(float DeltaSeconds)
 {
 	Super::Tick(DeltaSeconds);
-	AddMovementInput(ContinuousMoveVector, 1.f);
+	if (bRoamingEnabled == true)
+	{
+		AddMovementInput(RoamingDirection, 1.f);
+	}
 }
 
-void ALemmCharacterDoll::SetContinuousMoveVector(FVector InValue)
+void ALemmCharacterDoll::SetRoamingDirection(FVector InValue)
 {
-	ContinuousMoveVector = InValue;
+	RoamingDirection = InValue;
+}
+void ALemmCharacterDoll::SetRoamingEnabled(bool bInState)
+{
+	bRoamingEnabled = bInState;
 }
 
 void ALemmCharacterDoll::BeginReceiveMagic_Implementation(ULemmMagicSpellBase* Spell)

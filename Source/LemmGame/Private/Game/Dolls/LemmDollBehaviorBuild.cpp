@@ -13,7 +13,8 @@ ULemmDollBehaviorBuild::ULemmDollBehaviorBuild()
 }
 void ULemmDollBehaviorBuild::UnregisterBehavior()
 {
-	GetOwningDoll()->SetContinuousMoveVector(FVector::ZeroVector);
+	GetOwningDoll()->SetRoamingEnabled(false);
+	GetOwningDoll()->SetRoamingDirection(FVector::ZeroVector);
 	GetOwningDoll()->GetCharacterMovement()->MaxWalkSpeed = ALemmCharacterDoll::GetDefaultMaxWalkSpeed();
 	Super::UnregisterBehavior();
 }
@@ -22,6 +23,7 @@ void ULemmDollBehaviorBuild::RegisterBehavior(ALemmCharacterDoll* InDoll)
 {
 	Super::RegisterBehavior(InDoll);
 	ExecuteBehavior();
+	GetOwningDoll()->SetRoamingEnabled(true);
 }
 
 void ULemmDollBehaviorBuild::ExecuteBehavior()
@@ -35,7 +37,7 @@ void ULemmDollBehaviorBuild::ExecuteBehavior()
 	constexpr float BuildDistance(45.f);
 	const FVector	BuildLocation = OwnerLocation + (OwnerFront * BuildDistance);
 	BuiltStaircase = GetWorld()->SpawnActor<ALemmDollStaircase>(BuildLocation, OwnerRotation, SpawnParams);
-	GetOwningDoll()->SetContinuousMoveVector(OwnerFront);
+	GetOwningDoll()->SetRoamingDirection(OwnerFront);
 	GetOwningDoll()->GetCharacterMovement()->MaxWalkSpeed = 15.f;
 }
 
