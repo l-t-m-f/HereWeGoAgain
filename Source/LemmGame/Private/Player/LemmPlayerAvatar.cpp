@@ -28,7 +28,7 @@ ALemmPlayerAvatar::ALemmPlayerAvatar()
 	SuperCapsule->SetCapsuleRadius(39.f);
 	SuperCapsule->ShapeColor = FColor::Cyan;
 	SuperCapsule->SetLineThickness(1.2f);
-	SuperCapsule->SetHiddenInGame(false);
+	SuperCapsule->SetHiddenInGame(true);
 
 	UCharacterMovementComponent* SuperCharacterMovement = Super::GetCharacterMovement();
 	SuperCharacterMovement->bOrientRotationToMovement = true;
