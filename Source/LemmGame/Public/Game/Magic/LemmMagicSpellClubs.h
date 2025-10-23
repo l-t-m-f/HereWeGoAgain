@@ -12,6 +12,6 @@ class ULemmMagicSpellClubs : public ULemmMagicSpellBase
 public:
 	ULemmMagicSpellClubs();
 
-	virtual void DoSpellEffect(AActor *Source, APawn *Target) override;
+	virtual void DoSpellEffect(AActor* Source, APawn* Target, FVector) override;
 	
 };

@@ -12,5 +12,5 @@ class ULemmMagicSpellSpades : public ULemmMagicSpellBase
 public:
 	ULemmMagicSpellSpades();
 	
-	virtual void DoSpellEffect(AActor *Source, APawn *Target) override;
+	virtual void DoSpellEffect(AActor* Source, APawn* Target, FVector SpellNormal) override;
 };

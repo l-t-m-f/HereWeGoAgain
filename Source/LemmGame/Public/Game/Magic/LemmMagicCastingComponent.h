@@ -1,20 +1,18 @@
 ﻿#pragma once
-#include "LemmMagicSpellDiamonds.h"
+
+#include "LemmMagicSpellSpades.h"
 
 #include "LemmMagicCastingComponent.generated.h"
 
 class ULemmMagicSpellBase;
 
-UCLASS(Blueprintable, meta=(BlueprintSpawnableComponent))
+UCLASS(Blueprintable, meta = (BlueprintSpawnableComponent))
 class ULemmMagicCastingComponent : public UActorComponent
 {
 	GENERATED_BODY()
 
 	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, meta = (AllowPrivateAccess = true))
 	TObjectPtr<ULemmMagicSpellBase> NextSpell;
-
-	UPROPERTY(VisibleAnywhere)
-	FTimerHandle SpellCast;
 
 	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, meta = (AllowPrivateAccess = true))
 	TObjectPtr<APawn> OwningPawn;
@@ -39,10 +37,10 @@ protected:
 	bool CanCastNextSpell() const;
 
 	UFUNCTION(BlueprintImplementableEvent)
-	void K2_DoMagicCastBlueprintDecorativeEffect();
+	void K2_DoSpellCastBlueprintDecorativeEffect();
 
-private:
-	void			   TryConnectNextSpell();
+	UFUNCTION(BlueprintCallable)
+	void			   CastNextSpell();
 
-	static FORCEINLINE TSubclassOf<ULemmMagicSpellBase> GetDefaultMagic() { return ULemmMagicSpellDiamonds::StaticClass(); }
+	static FORCEINLINE TSubclassOf<ULemmMagicSpellBase> GetDefaultMagic() { return ULemmMagicSpellSpades::StaticClass(); }
 };

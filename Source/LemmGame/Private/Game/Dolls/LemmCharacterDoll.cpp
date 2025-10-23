@@ -75,11 +75,11 @@ void ALemmCharacterDoll::SetRoamingEnabled(bool bInState)
 	bRoamingEnabled = bInState;
 }
 
-void ALemmCharacterDoll::BeginReceiveMagic_Implementation(ULemmMagicSpellBase* Spell)
+void ALemmCharacterDoll::BeginReceiveMagic_Implementation(ULemmMagicSpellBase* Spell, FVector SpellNormal)
 {
-	ILemmMagicAffectable::BeginReceiveMagic_Implementation(Spell);
+	ILemmMagicAffectable::BeginReceiveMagic_Implementation(Spell, SpellNormal);
 
-	Spell->DoSpellEffect(Spell->GetCastSource(), this);
+	Spell->DoSpellEffect(Spell->GetCastSource(), this, SpellNormal);
 
 	UKismetSystemLibrary::PrintString(this, FString::Printf(TEXT("Doll hit with magic!")), true, true, FLinearColor(.44f, .9f, .1f), 3.5f, FName(__func__));
 }

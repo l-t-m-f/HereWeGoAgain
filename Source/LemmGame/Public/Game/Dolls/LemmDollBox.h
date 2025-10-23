@@ -42,7 +42,7 @@ public:
 	virtual void BeginPlay() override;
 
 	/* LemmMagicAffectable impl */
-	void BeginReceiveMagic_Implementation(ULemmMagicSpellBase* Spell) override;
+	void BeginReceiveMagic_Implementation(ULemmMagicSpellBase* Spell, FVector SpellNormal) override;
 	void EndReceiveMagic_Implementation() override;
 	/* */
 

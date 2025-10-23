@@ -12,6 +12,6 @@ class ULemmMagicSpellHearts : public ULemmMagicSpellBase
 public:
 	ULemmMagicSpellHearts();
 
-	virtual void DoSpellEffect(AActor *Source, APawn *Target) override;
+	virtual void DoSpellEffect(AActor* Source, APawn* Target, FVector) override;
 	
 };

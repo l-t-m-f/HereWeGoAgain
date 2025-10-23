@@ -60,7 +60,7 @@ void ALemmDollBox::ReenableSpawn()
 	bSpawnDisabled = false;
 }
 
-void ALemmDollBox::BeginReceiveMagic_Implementation(ULemmMagicSpellBase* Spell)
+void ALemmDollBox::BeginReceiveMagic_Implementation(ULemmMagicSpellBase* Spell, FVector SpellNormal)
 {
 	K2_DoOnMagicAffectedBlueprintDecorativeEffect();
 	bSpawnDisabled = true;

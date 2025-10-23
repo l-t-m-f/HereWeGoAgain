@@ -37,7 +37,7 @@ public:
 
 	/* ILemmMagicAffectable */
 
-	virtual void BeginReceiveMagic_Implementation(ULemmMagicSpellBase* Spell) override;
+	virtual void BeginReceiveMagic_Implementation(ULemmMagicSpellBase* Spell, FVector SpellNormal) override;
 	virtual void EndReceiveMagic_Implementation() override;
 	
 	/* */

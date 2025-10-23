@@ -15,7 +15,7 @@ public:
 
 	AActor*		 GetCastSource();
 	void SetCastSource(AActor *InActor);
-	virtual void DoSpellEffect(AActor* Source, APawn* Target);
+	virtual void DoSpellEffect(AActor* Source, APawn* Target, FVector SpellNormal);
 
 protected:
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, meta = (AllowPrivateAccess = true))

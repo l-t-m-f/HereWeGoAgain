@@ -12,6 +12,6 @@ class ULemmMagicSpellDiamonds : public ULemmMagicSpellBase
 public:
 	ULemmMagicSpellDiamonds();
 	
-	virtual void DoSpellEffect(AActor *Source, APawn *Target) override;
+	virtual void DoSpellEffect(AActor* Source, APawn* Target, FVector) override;
 	
 };

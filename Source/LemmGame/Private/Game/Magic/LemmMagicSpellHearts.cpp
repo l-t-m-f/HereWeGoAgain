@@ -7,15 +7,14 @@
 
 ULemmMagicSpellHearts::ULemmMagicSpellHearts()
 {
-	SpellCastTime = .75f;
 	SpellCastDistance = 20.f;
 	SpellCastHeight = 97.f;
 	SpellRange = 515.f;
 }
 
-void ULemmMagicSpellHearts::DoSpellEffect(AActor *Source, APawn* Target)
+void ULemmMagicSpellHearts::DoSpellEffect(AActor* Source, APawn* Target, FVector SpellNormal)
 {
-	Super::DoSpellEffect(Source, Target);
+	Super::DoSpellEffect(Source, Target, SpellNormal);
 	Target->GetController<ALemmDollAIController>()->SetCurrentBehavior(ULemmDollBehaviorBuild::StaticClass());
 	
 }
