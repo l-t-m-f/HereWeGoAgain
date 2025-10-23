@@ -5,7 +5,7 @@
 
 class ULemmMagicSpellBase;
 
-UCLASS()
+UCLASS(Blueprintable, meta=(BlueprintSpawnableComponent))
 class ULemmMagicCastingComponent : public UActorComponent
 {
 	GENERATED_BODY()

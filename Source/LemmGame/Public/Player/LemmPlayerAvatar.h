@@ -59,6 +59,9 @@ public:
 	void							BeginSpeedUpAction(const FInputActionValue& InputActionValue);
 	void							EndSpeedUpAction(const FInputActionValue& InputActionValue);
 
+	UFUNCTION(BlueprintImplementableEvent)
+	void DoDashBlueprintDecorativeEffect();
+	
 	FORCEINLINE ULemmBuffComponent* GetBuffs() const { return BuffComponent; }
 
 private:

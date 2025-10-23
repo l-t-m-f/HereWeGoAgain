@@ -169,6 +169,7 @@ void ALemmPlayerAvatar::DashAction(const FInputActionValue& InputActionValue)
 	Velocity += UpVector * UpDist + ForwardVector * ALemmPlayerAvatar::GetDefaultDashForce();
 	GetCharacterMovement()->AddImpulse(Velocity, false);
 	UKismetSystemLibrary::PrintString(GetWorld(), FString::Printf(TEXT("Dash")), true, true, FLinearColor(.7f, .4f, .0f), 3.5f, FName(__func__));
+	DoDashBlueprintDecorativeEffect();
 }
 
 void ALemmPlayerAvatar::BeginSpeedUpAction(const FInputActionValue& InputActionValue)

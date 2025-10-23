@@ -27,10 +27,10 @@ ALemmBuffRingActor::ALemmBuffRingActor()
 	constexpr float DefaultSphereLineThickness(1.5f);
 	SphereComponent = CreateDefaultSubobject<USphereComponent>(SphereName);
 	SphereComponent->SetupAttachment(GetRootComponent());
-	SphereComponent->InitSphereRadius(180.0184f - 1.5f);
+	SphereComponent->InitSphereRadius(210.0184f);
 	SphereComponent->SetLineThickness(DefaultSphereLineThickness);
 	SphereComponent->ShapeColor = FColor(155, 135, 0);
-	SphereComponent->SetHiddenInGame(false);
+	SphereComponent->SetHiddenInGame(true);
 
 	SphereComponent->OnComponentBeginOverlap.AddDynamic(this, &ALemmBuffRingActor::OnInnerSphereBeginOverlap);
 
@@ -43,7 +43,7 @@ ALemmBuffRingActor::ALemmBuffRingActor()
 	ArrowComponent->ArrowColor = FColor(255, 255, 0);
 	ArrowComponent->ArrowLength = DefaultArrowLength;
 	ArrowComponent->ArrowSize = DefaultArrowSize;
-	ArrowComponent->SetHiddenInGame(false);
+	ArrowComponent->SetHiddenInGame(true);
 #endif
 }
 
