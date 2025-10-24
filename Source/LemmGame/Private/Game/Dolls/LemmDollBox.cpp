@@ -1,5 +1,6 @@
 ﻿#include "Game/Dolls/LemmDollBox.h"
 
+#include "Core/LemmGameModeBase.h"
 #include "Core/LemmGameStateBase.h"
 #include "Core/LemmUtilitiesLibrary.h"
 #include "Core/LemmVictoryComponent.h"
@@ -31,7 +32,7 @@ void ALemmDollBox::BeginPlay()
 	DollContentCount = VictoryComponent->GetTotalDolls();
 
 	FTimerManager& TimerManager = GetWorld()->GetTimerManager();
-	TimerManager.SetTimer(SpawnRoutine, FTimerDelegate().CreateUObject(this, &ALemmDollBox::RequestNewPawn), 1.5f, true);
+	TimerManager.SetTimer(SpawnRoutine, FTimerDelegate().CreateUObject(this, &ALemmDollBox::RequestNewPawn), 2.5f, true);
 }
 
 void ALemmDollBox::RequestNewPawn()
@@ -48,11 +49,13 @@ void ALemmDollBox::RequestNewPawn()
 	SpawnParams.SpawnCollisionHandlingOverride = ESpawnActorCollisionHandlingMethod::DontSpawnIfColliding;
 	FVector SpawnLocation = GetActorLocation();
 	SpawnLocation += SpawnOffset;
-	if (AActor* NewPawn = GetWorld()->SpawnActor<AActor>(CharacterClass, SpawnLocation, FRotator::ZeroRotator, SpawnParams); IsValid(NewPawn) == true)
+	if (const AActor* NewPawn = GetWorld()->SpawnActor<AActor>(CharacterClass, SpawnLocation, FRotator::ZeroRotator, SpawnParams); IsValid(NewPawn) == true)
 	{
 		UKismetSystemLibrary::PrintString(this, FString::Printf(TEXT("Spawn box received new pawn request!")), true, true, FLinearColor::Green, 3.5f, FName(__func__));
 		DollContentCount--;
 	}
+	ALemmGameModeBase* ProjectGameMode = ULemmUtilitiesLibrary::GetProjectGameMode(this);
+	ProjectGameMode->OnDollSpawned.Broadcast(DollContentCount);
 }
 
 void ALemmDollBox::ReenableSpawn()

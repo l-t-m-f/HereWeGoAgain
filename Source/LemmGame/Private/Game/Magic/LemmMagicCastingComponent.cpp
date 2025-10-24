@@ -1,54 +1,98 @@
 ﻿#include "Game/Magic/LemmMagicCastingComponent.h"
 
 #include "Game/Magic/LemmMagicAffectable.h"
-#include "Game/Magic/LemmMagicSpellSpades.h"
+#include "Game/Magic/LemmMagicSpellSecondaryBlankCard.h"
+#include "Game/Magic/LemmMagicSpellSecondaryClubsCard.h"
+#include "Game/Magic/LemmMagicSpellSecondaryDiamondsCard.h"
+#include "Game/Magic/LemmMagicSpellSecondaryHeartsCard.h"
+#include "Game/Magic/LemmMagicSpellSecondarySpadesCard.h"
 #include "Kismet/KismetMathLibrary.h"
 #include "Kismet/KismetSystemLibrary.h"
 
 #include UE_INLINE_GENERATED_CPP_BY_NAME(LemmMagicCastingComponent)
 
-ULemmMagicCastingComponent::ULemmMagicCastingComponent() {}
+TArray<TSubclassOf<ULemmMagicSpellBase>> ULemmMagicCastingComponent::SpellBar({
+	ULemmMagicSpellSecondaryBlankCard::StaticClass(),
+	ULemmMagicSpellSecondaryClubsCard::StaticClass(),
+	ULemmMagicSpellSecondaryDiamondsCard::StaticClass(),
+	ULemmMagicSpellSecondaryHeartsCard::StaticClass(),
+	ULemmMagicSpellSecondarySpadesCard::StaticClass(),
+});
 
-void ULemmMagicCastingComponent::BeginPlay()
+ULemmMagicCastingComponent::ULemmMagicCastingComponent()
+	: SecondaryMagic(0)
 {
-	Super::BeginPlay();
-
-	SetNextSpellMagic(ULemmMagicCastingComponent::GetDefaultMagic());
+	HeldCards.Add(true);
+	HeldCards.Add(false);
+	HeldCards.Add(false);
+	HeldCards.Add(false);
+	HeldCards.Add(false);
 }
 
-void ULemmMagicCastingComponent::SetNextSpellMagic(const TSubclassOf<ULemmMagicSpellBase> SpellClass)
+void ULemmMagicCastingComponent::TryCastMagic(const bool bSecondary)
 {
-	NextSpell = NewObject<ULemmMagicSpellBase>(this, SpellClass, FName(SpellClass->GetName()));
-	NextSpell->SetCastSource(GetOwner());
-}
-
-void ULemmMagicCastingComponent::TryCastNextSpell()
-{
-	if (CanCastNextSpell() == true)
+	if (CanCastMagic(bSecondary) == true)
 	{
-		OwningPawn->FaceRotation(OwningPawn->GetControlRotation());
-		K2_DoSpellCastBlueprintDecorativeEffect();
+		FRotator CastRotation = OwningPawn->GetControlRotation();
+		CastRotation.Pitch = 0.f;
+		CastRotation.Roll = 0.f;
+		OwningPawn->SetActorRotation(CastRotation);
+		K2_DoCastMagicBlueprintDecorativeEffect(bSecondary ? GetSecondaryMagic() : GetPrimaryMagic());
+		if (SecondaryMagic > 0)
+		{
+			HeldCards[SecondaryMagic] = false;
+		}
 	}
 }
+
+void ULemmMagicCastingComponent::IncrementSecondaryMagic()
+{
+	SecondaryMagic--;
+}
+
+void ULemmMagicCastingComponent::DecrementSecondaryMagic()
+{
+	SecondaryMagic++;
+}
+
+void ULemmMagicCastingComponent::GainCard(int32 CardID)
+{
+	HeldCards[CardID] = true;
+}
+
+void ULemmMagicCastingComponent::UseCard(int32 CardID)
+{
+	HeldCards[CardID] = false;
+}
+
 void ULemmMagicCastingComponent::SetOwningPawn(APawn* InPawn)
 {
 	OwningPawn = InPawn;
 }
 
-bool ULemmMagicCastingComponent::CanCastNextSpell() const
+bool ULemmMagicCastingComponent::CanCastMagic(const bool bSecondary) const
 {
+	if (bSecondary == true)
+	{
+		if (HeldCards[SecondaryMagic] == true)
+		{
+			return true;
+		}
+		return false;
+	}
 	return true;
 }
 
-void ULemmMagicCastingComponent::CastNextSpell()
+void ULemmMagicCastingComponent::CastMagic(TSubclassOf<ULemmMagicSpellBase> SpellClass)
 {
+	ULemmMagicSpellBase*				  Spell = NewObject<ULemmMagicSpellBase>(this, SpellClass);
 	TArray<TEnumAsByte<EObjectTypeQuery>> ObjectTypes = TArray<TEnumAsByte<EObjectTypeQuery>>();
 	TArray<AActor*>						  IgnoreList = TArray<AActor*>();
 	ObjectTypes.Add(EObjectTypeQuery::ObjectTypeQuery3);
 	const FVector ForwardVector = UKismetMathLibrary::Quat_VectorForward(OwningPawn->GetControlRotation().Quaternion());
-	const FVector Front = ForwardVector * NextSpell->GetSpellCastDistance();
+	const FVector Front = ForwardVector * Spell->GetSpellCastDistance();
 	SpellStart = OwningPawn->GetActorLocation() + Front;
-	SpellEnd = SpellStart + ForwardVector * NextSpell->GetSpellRange() + FVector(0.f, 0.f, NextSpell->GetSpellCastHeight());
+	SpellEnd = SpellStart + ForwardVector * Spell->GetSpellRange() + FVector(0.f, 0.f, Spell->GetSpellCastHeight());
 
 	if (TArray<FHitResult> Hits; UKismetSystemLibrary::SphereTraceMultiForObjects(this, SpellStart, SpellEnd, 50.f, ObjectTypes, false, IgnoreList, EDrawDebugTrace::ForDuration, Hits, true, FLinearColor(.1f, .4f, .4f), FLinearColor(1.f, .5f, .5f), .5f) == true)
 	{
@@ -58,7 +102,7 @@ void ULemmMagicCastingComponent::CastNextSpell()
 			{
 				continue;
 			}
-			ILemmMagicAffectable::Execute_BeginReceiveMagic(Hit.GetActor(), NextSpell, Hit.ImpactNormal);
+			ILemmMagicAffectable::Execute_BeginReceiveMagic(Hit.GetActor(), Spell, Hit.ImpactNormal);
 		}
 		UKismetSystemLibrary::PrintString(GetWorld(), FString::Printf(TEXT("Magic connected!")), true, true, FLinearColor(.15f, 1.f, .4f), 3.5f, FName(__func__));
 	}

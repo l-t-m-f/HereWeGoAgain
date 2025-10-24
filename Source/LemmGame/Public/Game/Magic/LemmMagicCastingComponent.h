@@ -1,18 +1,16 @@
 ﻿#pragma once
 
-#include "LemmMagicSpellSpades.h"
+#include "LemmMagicSpellPrimary.h"
 
 #include "LemmMagicCastingComponent.generated.h"
-
-class ULemmMagicSpellBase;
 
 UCLASS(Blueprintable, meta = (BlueprintSpawnableComponent))
 class ULemmMagicCastingComponent : public UActorComponent
 {
 	GENERATED_BODY()
 
-	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, meta = (AllowPrivateAccess = true))
-	TObjectPtr<ULemmMagicSpellBase> NextSpell;
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, meta = (AllowPrivateAccess))
+	int32 SecondaryMagic;
 
 	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, meta = (AllowPrivateAccess = true))
 	TObjectPtr<APawn> OwningPawn;
@@ -23,24 +21,31 @@ class ULemmMagicCastingComponent : public UActorComponent
 	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, meta = (AllowPrivateAccess = true))
 	FVector SpellEnd;
 
+	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, meta = (AllowPrivateAccess = true))
+	TArray<bool> HeldCards;
+
 public:
 	ULemmMagicCastingComponent();
 
-	virtual void BeginPlay() override;
+	static TArray<TSubclassOf<ULemmMagicSpellBase>> SpellBar;
 
-	void		 SetNextSpellMagic(const TSubclassOf<ULemmMagicSpellBase> SpellClass);
-	void		 SetOwningPawn(APawn* InPawn);
-
-	void		 TryCastNextSpell();
+	void											GainCard(int32 CardID);
+	void											UseCard(int32 CardID);
+	void											SetOwningPawn(APawn* InPawn);
+	void											TryCastMagic(bool bSecondary);
+	void											IncrementSecondaryMagic();
+	void											DecrementSecondaryMagic();
 
 protected:
-	bool CanCastNextSpell() const;
+	bool CanCastMagic(const bool bSecondary) const;
 
 	UFUNCTION(BlueprintImplementableEvent)
-	void K2_DoSpellCastBlueprintDecorativeEffect();
+	void K2_DoCastMagicBlueprintDecorativeEffect(TSubclassOf<ULemmMagicSpellBase> SpellClass);
 
 	UFUNCTION(BlueprintCallable)
-	void			   CastNextSpell();
+	void			   CastMagic(TSubclassOf<ULemmMagicSpellBase> SpellClass);
 
-	static FORCEINLINE TSubclassOf<ULemmMagicSpellBase> GetDefaultMagic() { return ULemmMagicSpellSpades::StaticClass(); }
+	FORCEINLINE TSubclassOf<ULemmMagicSpellBase> GetPrimaryMagic() const { return ULemmMagicSpellPrimary::StaticClass(); }
+	
+	FORCEINLINE TSubclassOf<ULemmMagicSpellBase> GetSecondaryMagic() const { return SpellBar[SecondaryMagic]; }
 };

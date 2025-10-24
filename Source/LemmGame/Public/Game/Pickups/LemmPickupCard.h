@@ -11,7 +11,7 @@ class ALemmPickupCard : public ALemmPickupBase
 	GENERATED_BODY()
 
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, meta=(AllowPrivateAccess = true))
-	TSubclassOf<ULemmMagicSpellBase> GrantedSpell;
+	int32 GrantedSpell;
 	
 public:
 	ALemmPickupCard();
@@ -25,5 +25,5 @@ public:
 
 private:
 	void SetRandomSuit();
-	
+
 };

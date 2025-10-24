@@ -8,6 +8,7 @@ class ULemmVictoryComponent;
 
 DECLARE_DYNAMIC_MULTICAST_DELEGATE_OneParam(FOnDollCollected, int32, Tally);
 DECLARE_DYNAMIC_MULTICAST_DELEGATE_OneParam(FOnDollLost, int32, Tally);
+DECLARE_DYNAMIC_MULTICAST_DELEGATE_OneParam(FOnPointsChanged, int32, Points);
 
 UCLASS()
 class ALemmGameStateBase : public AGameStateBase
@@ -20,14 +21,21 @@ class ALemmGameStateBase : public AGameStateBase
 	UPROPERTY(BlueprintAssignable, Category = "Events", meta = (AllowPrivateAccess = true))
 	FOnDollLost OnDollLost;
 
+	UPROPERTY(BlueprintAssignable, Category = "Events", meta = (AllowPrivateAccess = true))
+	FOnPointsChanged OnPointsChanged;
+
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, meta=(AllowPrivateAccess = true))
 	TObjectPtr<ULemmVictoryComponent> VictoryComponent;
+
+	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, meta=(AllowPrivateAccess = true))
+	int32 Points;
 	
 public:
 	ALemmGameStateBase();
 
 	void CollectDoll();
 	void LoseDoll();
+	void PickUpCard();
 
 	static FName VictoryName;
 };

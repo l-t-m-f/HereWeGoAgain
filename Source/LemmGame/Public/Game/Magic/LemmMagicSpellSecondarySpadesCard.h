@@ -2,15 +2,15 @@
 
 #include "LemmMagicSpellBase.h"
 
-#include "LemmMagicSpellSpades.generated.h"
+#include "LemmMagicSpellSecondarySpadesCard.generated.h"
 
 UCLASS()
-class ULemmMagicSpellSpades : public ULemmMagicSpellBase
+class ULemmMagicSpellSecondarySpadesCard : public ULemmMagicSpellBase
 {
 	GENERATED_BODY()
 	
 public:
-	ULemmMagicSpellSpades();
+	ULemmMagicSpellSecondarySpadesCard();
 	
 	virtual void DoSpellEffect(AActor* Source, APawn* Target, FVector SpellNormal) override;
 };

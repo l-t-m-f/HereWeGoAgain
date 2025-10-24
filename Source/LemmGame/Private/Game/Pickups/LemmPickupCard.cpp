@@ -1,10 +1,8 @@
 ﻿#include "Game/Pickups/LemmPickupCard.h"
 
+#include "Core/LemmGameStateBase.h"
+#include "Core/LemmUtilitiesLibrary.h"
 #include "Game/Magic/LemmMagicCastingComponent.h"
-#include "Game/Magic/LemmMagicSpellClubs.h"
-#include "Game/Magic/LemmMagicSpellDiamonds.h"
-#include "Game/Magic/LemmMagicSpellHearts.h"
-#include "Game/Magic/LemmMagicSpellSpades.h"
 #include "Kismet/KismetSystemLibrary.h"
 
 const TCHAR* ALemmPickupCard::CardMeshRef(TEXT("/Script/Engine.StaticMesh'/Game/LevelPrototyping/Pickups/SM_LemmCardPickup.SM_LemmCardPickup'"));
@@ -44,27 +42,29 @@ void ALemmPickupCard::BeginInteract_Implementation(AActor* InSource)
 {
 	Super::BeginInteract_Implementation(InSource);
 	ULemmMagicCastingComponent* SourceMagicCastingComponent = InSource->GetComponentByClass<ULemmMagicCastingComponent>();
-	SourceMagicCastingComponent->SetNextSpellMagic(GrantedSpell);
+	SourceMagicCastingComponent->GainCard(GrantedSpell);
+	ALemmGameStateBase *ProjectGameState = ULemmUtilitiesLibrary::GetProjectGameState(this);
+	ProjectGameState->PickUpCard();
 }
 
 void ALemmPickupCard::SetRandomSuit()
 {
-	TSubclassOf<ULemmMagicSpellBase> RandomSpellPick;
+	int32 RandomSpellPick;
 	if (const float RandomValue = FMath::RandRange(0.f, 100.f); RandomValue < 25.f)
 	{
-		RandomSpellPick = ULemmMagicSpellClubs::StaticClass();
+		RandomSpellPick = 1;
 	}
 	else if (RandomValue < 50.f)
 	{
-		RandomSpellPick = ULemmMagicSpellDiamonds::StaticClass();
+		RandomSpellPick = 2;
 	}
 	else if (RandomValue < 75.f)
 	{
-		RandomSpellPick = ULemmMagicSpellHearts::StaticClass();
+		RandomSpellPick = 3;
 	}
 	else
 	{
-		RandomSpellPick = ULemmMagicSpellSpades::StaticClass();
+		RandomSpellPick = 4;
 	}
 	GrantedSpell = RandomSpellPick;
 }

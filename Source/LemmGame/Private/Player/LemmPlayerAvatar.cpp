@@ -109,7 +109,9 @@ void ALemmPlayerAvatar::SetupPlayerInputComponent(UInputComponent* PlayerInputCo
 		EnhancedPlayerInputComponent->BindAction(InputConfig->FindNativeInputActionForTag(LemmTags::InputTag_Move), ETriggerEvent::Completed, this, &ALemmPlayerAvatar::StopMoveAction);
 		EnhancedPlayerInputComponent->BindAction(InputConfig->FindNativeInputActionForTag(LemmTags::InputTag_Look), ETriggerEvent::Triggered, this, &ALemmPlayerAvatar::LookAction);
 		EnhancedPlayerInputComponent->BindAction(InputConfig->FindNativeInputActionForTag(LemmTags::InputTag_Elevate), ETriggerEvent::Triggered, this, &ALemmPlayerAvatar::ElevateAction);
-		EnhancedPlayerInputComponent->BindAction(InputConfig->FindNativeInputActionForTag(LemmTags::InputTag_MagicCast), ETriggerEvent::Triggered, this, &ALemmPlayerAvatar::MagicCastAction);
+		EnhancedPlayerInputComponent->BindAction(InputConfig->FindNativeInputActionForTag(LemmTags::InputTag_PrimaryMagicCast), ETriggerEvent::Triggered, this, &ALemmPlayerAvatar::PrimaryMagicCastAction);
+		EnhancedPlayerInputComponent->BindAction(InputConfig->FindNativeInputActionForTag(LemmTags::InputTag_SecondaryMagicCast), ETriggerEvent::Triggered, this, &ALemmPlayerAvatar::SecondaryMagicCastAction);
+		EnhancedPlayerInputComponent->BindAction(InputConfig->FindNativeInputActionForTag(LemmTags::InputTag_SecondaryMagicPick), ETriggerEvent::Triggered, this, &ALemmPlayerAvatar::SecondaryMagicPickAction);
 		EnhancedPlayerInputComponent->BindAction(InputConfig->FindNativeInputActionForTag(LemmTags::InputTag_Hop), ETriggerEvent::Triggered, this, &ALemmPlayerAvatar::HopAction);
 		EnhancedPlayerInputComponent->BindAction(InputConfig->FindNativeInputActionForTag(LemmTags::InputTag_Dash), ETriggerEvent::Triggered, this, &ALemmPlayerAvatar::DashAction);
 		EnhancedPlayerInputComponent->BindAction(InputConfig->FindNativeInputActionForTag(LemmTags::InputTag_SpeedUp), ETriggerEvent::Started, this, &ALemmPlayerAvatar::BeginSpeedUpAction);
@@ -145,9 +147,25 @@ void ALemmPlayerAvatar::ElevateAction(const FInputActionValue& InputActionValue)
 	AddActorWorldOffset(UKismetMathLibrary::Quat_VectorUp(GetControlRotation().Quaternion()) * FloatValue, true);
 }
 
-void ALemmPlayerAvatar::MagicCastAction(const FInputActionValue& InputActionValue)
+void ALemmPlayerAvatar::PrimaryMagicCastAction(const FInputActionValue& InputActionValue)
 {
-	MagicCastingComponent->TryCastNextSpell();
+	MagicCastingComponent->TryCastMagic(false);
+}
+
+void ALemmPlayerAvatar::SecondaryMagicCastAction(const FInputActionValue& InputActionValue)
+{
+	MagicCastingComponent->TryCastMagic(true);
+}
+void ALemmPlayerAvatar::SecondaryMagicPickAction(const FInputActionValue& InputActionValue)
+{
+	if (const float FloatValue = InputActionValue.Get<float>(); FloatValue < 0)
+	{
+		MagicCastingComponent->DecrementSecondaryMagic();
+	}
+	else if (FloatValue > 0)
+	{
+		MagicCastingComponent->IncrementSecondaryMagic();
+	}
 }
 
 void ALemmPlayerAvatar::HopAction(const FInputActionValue& InputActionValue)

@@ -14,10 +14,18 @@ ALemmGameStateBase::ALemmGameStateBase()
 void ALemmGameStateBase::CollectDoll()
 {
 	VictoryComponent->IncrementCollectedDollCount();
+	Points += 200;	
 	OnDollCollected.Broadcast(VictoryComponent->GetCollectedDollCount());
+	OnPointsChanged.Broadcast(Points);
 }
 void ALemmGameStateBase::LoseDoll()
 {
 	VictoryComponent->IncrementLostDollCount();
 	OnDollLost.Broadcast(VictoryComponent->GetLostDollCount());
+}
+
+void ALemmGameStateBase::PickUpCard()
+{
+	Points += 10;	
+	OnPointsChanged.Broadcast(Points);
 }

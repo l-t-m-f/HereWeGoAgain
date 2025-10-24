@@ -7,7 +7,9 @@ namespace LemmTags
 	UE_DEFINE_GAMEPLAY_TAG_COMMENT(InputTag_Move, "InputTag.Move", "Move input.");
 	UE_DEFINE_GAMEPLAY_TAG_COMMENT(InputTag_Look, "InputTag.Look", "Look input.");
 	UE_DEFINE_GAMEPLAY_TAG_COMMENT(InputTag_Elevate, "InputTag.Elevate", "Elevate input.");
-	UE_DEFINE_GAMEPLAY_TAG_COMMENT(InputTag_MagicCast, "InputTag.Magic", "Magic cast input.");
+	UE_DEFINE_GAMEPLAY_TAG_COMMENT(InputTag_PrimaryMagicCast, "InputTag.PrimaryMagicCast", "Primary magic cast input.");
+	UE_DEFINE_GAMEPLAY_TAG_COMMENT(InputTag_SecondaryMagicCast, "InputTag.SecondaryMagicCast", "Secondary magic cast input.");
+	UE_DEFINE_GAMEPLAY_TAG_COMMENT(InputTag_SecondaryMagicPick, "InputTag.SecondaryMagicPick", "Secondary magic pick input.");
 	UE_DEFINE_GAMEPLAY_TAG_COMMENT(InputTag_Hop, "InputTag.Hop", "Hop input.");
 	UE_DEFINE_GAMEPLAY_TAG_COMMENT(InputTag_Dash, "InputTag.Dash", "Dash input.");
 	UE_DEFINE_GAMEPLAY_TAG_COMMENT(InputTag_SpeedUp, "InputTag.SpeedUp", "Speed Up input.");
@@ -18,7 +20,7 @@ namespace LemmTags
 	FGameplayTag FindTagByString(const FString& TagString, bool bMatchPartialString)
 	{
 		const UGameplayTagsManager& Manager = UGameplayTagsManager::Get();
-		FGameplayTag Tag = Manager.RequestGameplayTag(FName(*TagString), false);
+		FGameplayTag				Tag = Manager.RequestGameplayTag(FName(*TagString), false);
 
 		if (!Tag.IsValid() && bMatchPartialString)
 		{
@@ -38,4 +40,4 @@ namespace LemmTags
 
 		return Tag;
 	}
-}
+} // namespace LemmTags

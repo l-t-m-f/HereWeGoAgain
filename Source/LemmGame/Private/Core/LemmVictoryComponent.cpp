@@ -5,8 +5,8 @@
 ULemmVictoryComponent::ULemmVictoryComponent()
 	: CollectedDollCount(0)
 	, LostDollCount(0)
-	, NeededToWin(30)
-	, TotalDolls(50)
+	, NeededToWin(50)
+	, TotalDolls(99)
 {
 	
 }

@@ -2,16 +2,16 @@
 
 #include "LemmMagicSpellBase.h"
 
-#include "LemmMagicSpellDiamonds.generated.h"
+#include "LemmMagicSpellSecondaryBlankCard.generated.h"
 
 UCLASS()
-class ULemmMagicSpellDiamonds : public ULemmMagicSpellBase
+class ULemmMagicSpellSecondaryBlankCard : public ULemmMagicSpellBase
 {
 	GENERATED_BODY()
 	
 public:
-	ULemmMagicSpellDiamonds();
-	
+	ULemmMagicSpellSecondaryBlankCard();
+
 	virtual void DoSpellEffect(AActor* Source, APawn* Target, FVector) override;
 	
 };

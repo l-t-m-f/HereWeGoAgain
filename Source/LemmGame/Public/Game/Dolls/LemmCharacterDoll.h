@@ -42,6 +42,6 @@ public:
 	
 	/* */
 	
-	static FORCEINLINE float GetDefaultMaxWalkSpeed() { return 44.384f; }
+	static FORCEINLINE float GetDefaultMaxWalkSpeed() { return 84.384f; }
 	static FORCEINLINE float GetDefaultLedgeCheckThreshold() { return 4124.9865f; }
 };

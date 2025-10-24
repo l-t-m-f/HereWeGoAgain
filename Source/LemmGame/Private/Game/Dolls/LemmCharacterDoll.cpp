@@ -30,12 +30,12 @@ ALemmCharacterDoll::ALemmCharacterDoll()
 #endif
 
 	UCharacterMovementComponent* SuperCharacterMovement = Super::GetCharacterMovement();
-	SuperCharacterMovement->GravityScale = 0.802144f;
+	SuperCharacterMovement->GravityScale = 1.302144f;
 	SuperCharacterMovement->bOrientRotationToMovement = true;
 	SuperCharacterMovement->bCanWalkOffLedges = true;
 	SuperCharacterMovement->MaxWalkSpeed = GetDefaultMaxWalkSpeed();
 	SuperCharacterMovement->LedgeCheckThreshold = GetDefaultLedgeCheckThreshold();
-	SuperCharacterMovement->SetWalkableFloorAngle(65.f);
+	SuperCharacterMovement->SetWalkableFloorAngle(26.f);
 	SuperCharacterMovement->RotationRate = FRotator(0.f, 0.f, 279.98575f);
 	SuperCharacterMovement->AvoidanceConsiderationRadius = 118.004765f;
 
