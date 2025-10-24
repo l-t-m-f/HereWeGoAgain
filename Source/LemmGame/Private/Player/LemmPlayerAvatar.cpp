@@ -112,7 +112,7 @@ void ALemmPlayerAvatar::SetupPlayerInputComponent(UInputComponent* PlayerInputCo
 		EnhancedPlayerInputComponent->BindAction(InputConfig->FindNativeInputActionForTag(LemmTags::InputTag_PrimaryMagicCast), ETriggerEvent::Triggered, this, &ALemmPlayerAvatar::PrimaryMagicCastAction);
 		EnhancedPlayerInputComponent->BindAction(InputConfig->FindNativeInputActionForTag(LemmTags::InputTag_SecondaryMagicCast), ETriggerEvent::Triggered, this, &ALemmPlayerAvatar::SecondaryMagicCastAction);
 		EnhancedPlayerInputComponent->BindAction(InputConfig->FindNativeInputActionForTag(LemmTags::InputTag_SecondaryMagicPick), ETriggerEvent::Triggered, this, &ALemmPlayerAvatar::SecondaryMagicPickAction);
-		EnhancedPlayerInputComponent->BindAction(InputConfig->FindNativeInputActionForTag(LemmTags::InputTag_Hop), ETriggerEvent::Triggered, this, &ALemmPlayerAvatar::HopAction);
+		// EnhancedPlayerInputComponent->BindAction(InputConfig->FindNativeInputActionForTag(LemmTags::InputTag_Hop), ETriggerEvent::Triggered, this, &ALemmPlayerAvatar::HopAction);
 		EnhancedPlayerInputComponent->BindAction(InputConfig->FindNativeInputActionForTag(LemmTags::InputTag_Dash), ETriggerEvent::Triggered, this, &ALemmPlayerAvatar::DashAction);
 		EnhancedPlayerInputComponent->BindAction(InputConfig->FindNativeInputActionForTag(LemmTags::InputTag_SpeedUp), ETriggerEvent::Started, this, &ALemmPlayerAvatar::BeginSpeedUpAction);
 		EnhancedPlayerInputComponent->BindAction(InputConfig->FindNativeInputActionForTag(LemmTags::InputTag_SpeedUp), ETriggerEvent::Completed, this, &ALemmPlayerAvatar::EndSpeedUpAction);
