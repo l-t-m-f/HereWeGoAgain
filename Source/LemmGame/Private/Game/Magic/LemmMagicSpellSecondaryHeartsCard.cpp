@@ -7,9 +7,6 @@
 
 ULemmMagicSpellSecondaryHeartsCard::ULemmMagicSpellSecondaryHeartsCard()
 {
-	SpellCastDistance = 20.f;
-	SpellCastHeight = 97.f;
-	SpellRange = 515.f;
 }
 
 void ULemmMagicSpellSecondaryHeartsCard::DoSpellEffect(AActor* Source, APawn* Target, FVector SpellNormal)

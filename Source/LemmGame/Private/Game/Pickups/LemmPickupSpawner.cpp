@@ -16,7 +16,7 @@ ALemmPickupSpawner::ALemmPickupSpawner()
 	CapsuleComponent->SetCapsuleHalfHeight(64.f);
 	CapsuleComponent->ShapeColor = FColor::Blue;
 	CapsuleComponent->SetLineThickness(2.f);
-	CapsuleComponent->SetHiddenInGame(false);
+	CapsuleComponent->SetHiddenInGame(true);
 	SetRootComponent(CapsuleComponent);
 }
 

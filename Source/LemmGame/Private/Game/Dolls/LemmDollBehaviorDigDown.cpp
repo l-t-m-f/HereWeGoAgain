@@ -1,4 +1,4 @@
-﻿#include "Game/Dolls/LemmDollBehaviorDig.h"
+﻿#include "Game/Dolls/LemmDollBehaviorDigDown.h"
 
 #include "Components/CapsuleComponent.h"
 #include "Game/Destruction/LemmDestructibleDynamicMeshActor.h"
@@ -6,30 +6,30 @@
 #include "Kismet/KismetMathLibrary.h"
 #include "Kismet/KismetSystemLibrary.h"
 
-#include UE_INLINE_GENERATED_CPP_BY_NAME(LemmDollBehaviorDig)
+#include UE_INLINE_GENERATED_CPP_BY_NAME(LemmDollBehaviorDigDown)
 
-ULemmDollBehaviorDig::ULemmDollBehaviorDig()
+ULemmDollBehaviorDigDown::ULemmDollBehaviorDigDown()
 {
 	SetTaskExecutionFrequency(1.f);
 }
 
-void ULemmDollBehaviorDig::UnregisterBehavior()
+void ULemmDollBehaviorDigDown::UnregisterBehavior()
 {
 	Super::UnregisterBehavior();
 }
 
-void ULemmDollBehaviorDig::RegisterBehavior(ALemmCharacterDoll* InDoll)
+void ULemmDollBehaviorDigDown::RegisterBehavior(ALemmCharacterDoll* InDoll)
 {
 	Super::RegisterBehavior(InDoll);
 	ExecuteBehavior();
 }
 
-void ULemmDollBehaviorDig::ExecuteBehavior()
+void ULemmDollBehaviorDigDown::ExecuteBehavior()
 {
 	Super::ExecuteBehavior();
 }
 
-void ULemmDollBehaviorDig::BehaviorTasks()
+void ULemmDollBehaviorDigDown::BehaviorTasks()
 {
 	constexpr float			 DigDistance(75.f);
 	constexpr float			 DigPreviewTime(.8f);
@@ -44,11 +44,11 @@ void ULemmDollBehaviorDig::BehaviorTasks()
 
 	FTimerManager& TimerManager = GetWorld()->GetTimerManager();
 	FTimerDelegate SpellDelegate = FTimerDelegate();
-	SpellDelegate.BindUObject(this, &ULemmDollBehaviorDig::TryConnectDig);
+	SpellDelegate.BindUObject(this, &ULemmDollBehaviorDigDown::TryConnectDig);
 	TimerManager.SetTimer(DigTask, SpellDelegate, DigPreviewTime, false);
 }
 
-void ULemmDollBehaviorDig::TryConnectDig()
+void ULemmDollBehaviorDigDown::TryConnectDig()
 {
 	TArray<TEnumAsByte<EObjectTypeQuery>> ObjectTypes = TArray<TEnumAsByte<EObjectTypeQuery>>();
 	TArray<AActor*>						  IgnoreList = TArray<AActor*>();

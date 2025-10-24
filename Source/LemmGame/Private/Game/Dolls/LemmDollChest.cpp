@@ -17,7 +17,7 @@ ALemmDollChest::ALemmDollChest()
 
 	BoxComponent = CreateDefaultSubobject<UBoxComponent>(BoxName);
 	BoxComponent->SetupAttachment(GetRootComponent());
-	BoxComponent->SetHiddenInGame(false);
+	BoxComponent->SetHiddenInGame(true);
 	BoxComponent->ShapeColor = FColor::Orange;
 	BoxComponent->SetLineThickness(2.f);
 	BoxComponent->SetBoxExtent(FVector(360.f, 176.f, 160.f));

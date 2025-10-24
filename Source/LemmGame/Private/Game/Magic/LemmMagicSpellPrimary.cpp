@@ -9,9 +9,6 @@
 class ALemmDollAIController;
 ULemmMagicSpellPrimary::ULemmMagicSpellPrimary()
 {
-	SpellCastDistance = 20.f;
-	SpellCastHeight = 97.f;
-	SpellRange = 515.f;
 }
 
 void ULemmMagicSpellPrimary::DoSpellEffect(AActor* Source, APawn* Target, FVector SpellNormal)
@@ -19,8 +16,8 @@ void ULemmMagicSpellPrimary::DoSpellEffect(AActor* Source, APawn* Target, FVecto
 	Super::DoSpellEffect(Source, Target, SpellNormal);
 	if (ACharacter* AsCharacter = Cast<ACharacter>(Target); IsValid(AsCharacter) == true)
 	{
-		constexpr float LaunchForce(1000.f);
-		constexpr float LaunchHeight(560.f);
+		constexpr float LaunchForce(1200.f);
+		constexpr float LaunchHeight(750.f);
 		const FVector	LaunchVelocity = UKismetMathLibrary::NegateVector(SpellNormal) * LaunchForce + FVector(0.f, 0.f, LaunchHeight);
 		AsCharacter->LaunchCharacter(LaunchVelocity, true, true);
 		Target->GetController<ALemmDollAIController>()->SetCurrentBehavior(ULemmDollBehaviorRoam::StaticClass());

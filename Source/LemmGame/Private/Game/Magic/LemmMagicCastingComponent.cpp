@@ -33,10 +33,6 @@ void ULemmMagicCastingComponent::TryCastMagic(const bool bSecondary)
 {
 	if (CanCastMagic(bSecondary) == true)
 	{
-		FRotator CastRotation = OwningPawn->GetControlRotation();
-		CastRotation.Pitch = 0.f;
-		CastRotation.Roll = 0.f;
-		OwningPawn->SetActorRotation(CastRotation);
 		K2_DoCastMagicBlueprintDecorativeEffect(bSecondary ? GetSecondaryMagic() : GetPrimaryMagic());
 		if (SecondaryMagic > 0)
 		{
@@ -48,11 +44,18 @@ void ULemmMagicCastingComponent::TryCastMagic(const bool bSecondary)
 void ULemmMagicCastingComponent::IncrementSecondaryMagic()
 {
 	SecondaryMagic--;
+	SecondaryMagic = FMath::WrapExclusive(SecondaryMagic, 0, 5);
 }
 
 void ULemmMagicCastingComponent::DecrementSecondaryMagic()
 {
 	SecondaryMagic++;
+	SecondaryMagic = FMath::WrapExclusive(SecondaryMagic, 0, 5);
+}
+
+int32 ULemmMagicCastingComponent::GetSecondaryMagicIndex() const
+{
+	return SecondaryMagic;	
 }
 
 void ULemmMagicCastingComponent::GainCard(int32 CardID)
@@ -94,7 +97,7 @@ void ULemmMagicCastingComponent::CastMagic(TSubclassOf<ULemmMagicSpellBase> Spel
 	SpellStart = OwningPawn->GetActorLocation() + Front;
 	SpellEnd = SpellStart + ForwardVector * Spell->GetSpellRange() + FVector(0.f, 0.f, Spell->GetSpellCastHeight());
 
-	if (TArray<FHitResult> Hits; UKismetSystemLibrary::SphereTraceMultiForObjects(this, SpellStart, SpellEnd, 50.f, ObjectTypes, false, IgnoreList, EDrawDebugTrace::ForDuration, Hits, true, FLinearColor(.1f, .4f, .4f), FLinearColor(1.f, .5f, .5f), .5f) == true)
+	if (TArray<FHitResult> Hits; UKismetSystemLibrary::SphereTraceMultiForObjects(this, SpellStart, SpellEnd, 100.f, ObjectTypes, false, IgnoreList, EDrawDebugTrace::ForDuration, Hits, true, FLinearColor(.1f, .4f, .4f), FLinearColor(1.f, .5f, .5f), .5f) == true)
 	{
 		for (const FHitResult& Hit : Hits)
 		{

@@ -1,6 +1,7 @@
 ﻿#include "Game/Dolls/LemmDollBehaviorBuild.h"
 
 #include "Game/Dolls/LemmCharacterDoll.h"
+#include "Game/Dolls/LemmDollAIController.h"
 #include "Game/Dolls/LemmDollStaircase.h"
 #include "GameFramework/CharacterMovementComponent.h"
 
@@ -43,5 +44,8 @@ void ULemmDollBehaviorBuild::ExecuteBehavior()
 
 void ULemmDollBehaviorBuild::BehaviorTasks()
 {
-	BuiltStaircase->BuildStep();
+	if (BuiltStaircase->BuildStep() == false)
+	{
+		GetOwningDoll()->GetController<ALemmDollAIController>()->SetCurrentBehavior(ULemmDollBehaviorRoam::StaticClass());
+	}
 }

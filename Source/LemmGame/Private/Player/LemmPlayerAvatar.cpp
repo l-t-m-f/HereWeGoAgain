@@ -154,6 +154,7 @@ void ALemmPlayerAvatar::PrimaryMagicCastAction(const FInputActionValue& InputAct
 
 void ALemmPlayerAvatar::SecondaryMagicCastAction(const FInputActionValue& InputActionValue)
 {
+	OnSecondaryMagicCasted.Broadcast(MagicCastingComponent->GetSecondaryMagicIndex());
 	MagicCastingComponent->TryCastMagic(true);
 }
 void ALemmPlayerAvatar::SecondaryMagicPickAction(const FInputActionValue& InputActionValue)
@@ -161,10 +162,12 @@ void ALemmPlayerAvatar::SecondaryMagicPickAction(const FInputActionValue& InputA
 	if (const float FloatValue = InputActionValue.Get<float>(); FloatValue < 0)
 	{
 		MagicCastingComponent->DecrementSecondaryMagic();
+		OnSecondaryMagicPicked.Broadcast(MagicCastingComponent->GetSecondaryMagicIndex());
 	}
 	else if (FloatValue > 0)
 	{
 		MagicCastingComponent->IncrementSecondaryMagic();
+		OnSecondaryMagicPicked.Broadcast(MagicCastingComponent->GetSecondaryMagicIndex());
 	}
 }
 

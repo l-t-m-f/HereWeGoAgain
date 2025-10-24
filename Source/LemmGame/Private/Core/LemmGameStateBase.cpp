@@ -24,8 +24,9 @@ void ALemmGameStateBase::LoseDoll()
 	OnDollLost.Broadcast(VictoryComponent->GetLostDollCount());
 }
 
-void ALemmGameStateBase::PickUpCard()
+void ALemmGameStateBase::PickUpCard(int32 SpellID)
 {
 	Points += 10;	
 	OnPointsChanged.Broadcast(Points);
+	OnCardPickedUp.Broadcast(SpellID);
 }

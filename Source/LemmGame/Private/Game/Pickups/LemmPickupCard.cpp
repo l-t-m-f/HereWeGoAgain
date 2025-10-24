@@ -4,6 +4,7 @@
 #include "Core/LemmUtilitiesLibrary.h"
 #include "Game/Magic/LemmMagicCastingComponent.h"
 #include "Kismet/KismetSystemLibrary.h"
+#include "Player/LemmPlayerAvatar.h"
 
 const TCHAR* ALemmPickupCard::CardMeshRef(TEXT("/Script/Engine.StaticMesh'/Game/LevelPrototyping/Pickups/SM_LemmCardPickup.SM_LemmCardPickup'"));
 
@@ -18,7 +19,7 @@ ALemmPickupCard::ALemmPickupCard()
 	}
 	InitialLifeSpan = 15.f;
 	SetRotatePickup(true);
-	SetRotationRate(3.f);
+	SetRotationRate(1.f);
 }
 
 void ALemmPickupCard::BeginPlay()
@@ -43,8 +44,8 @@ void ALemmPickupCard::BeginInteract_Implementation(AActor* InSource)
 	Super::BeginInteract_Implementation(InSource);
 	ULemmMagicCastingComponent* SourceMagicCastingComponent = InSource->GetComponentByClass<ULemmMagicCastingComponent>();
 	SourceMagicCastingComponent->GainCard(GrantedSpell);
-	ALemmGameStateBase *ProjectGameState = ULemmUtilitiesLibrary::GetProjectGameState(this);
-	ProjectGameState->PickUpCard();
+	ALemmGameStateBase* ProjectGameState = ULemmUtilitiesLibrary::GetProjectGameState(this);
+	ProjectGameState->PickUpCard(GrantedSpell);
 }
 
 void ALemmPickupCard::SetRandomSuit()

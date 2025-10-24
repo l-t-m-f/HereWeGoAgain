@@ -5,11 +5,10 @@
 #include UE_INLINE_GENERATED_CPP_BY_NAME(LemmMagicSpellBase)
 
 ULemmMagicSpellBase::ULemmMagicSpellBase()
-	: SpellCastTime(.2f)
-	, SpellCastDistance(0.f)
-	, SpellCastHeight(0.f)
-	, SpellRange(0.f)
 {
+	SpellCastDistance = 10.f;
+	SpellCastHeight = 45.f;
+	SpellRange = 650.f;
 }
 
 AActor* ULemmMagicSpellBase::GetCastSource()

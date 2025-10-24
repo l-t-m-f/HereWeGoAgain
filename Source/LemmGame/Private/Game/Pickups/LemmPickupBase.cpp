@@ -28,7 +28,7 @@ ALemmPickupBase::ALemmPickupBase()
 	SetRootComponent(SphereComponent);
 	SphereComponent->ShapeColor = FColor(122, 122, 255);
 	SphereComponent->SetLineThickness(DefaultLineThickness);
-	SphereComponent->SetHiddenInGame(false);
+	SphereComponent->SetHiddenInGame(true);
 	SphereComponent->SetSphereRadius(DefaultSphereRadius);
 	SphereComponent->SetCollisionObjectType(ECC_WorldDynamic);
 	SphereComponent->SetCollisionResponseToAllChannels(ECR_Block);

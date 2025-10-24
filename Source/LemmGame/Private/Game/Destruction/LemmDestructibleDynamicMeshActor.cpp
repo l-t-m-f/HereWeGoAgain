@@ -64,5 +64,7 @@ void ALemmDestructibleDynamicMeshActor::CarveHole(const FVector& Location)
 	{
 		return;
 	}
-	UGeometryScriptLibrary_MeshBooleanFunctions::ApplyMeshBoolean(DynamicMesh, FTransform(FVector::ZeroVector), ToolMesh, FTransform(Location), EGeometryScriptBooleanOperation::Subtract, FGeometryScriptMeshBooleanOptions());
+	FTransform ToolTransform = FTransform(Location);
+	ToolTransform.SetScale3D(FVector(1.35f));
+	UGeometryScriptLibrary_MeshBooleanFunctions::ApplyMeshBoolean(DynamicMesh, FTransform(FVector::ZeroVector), ToolMesh, ToolTransform, EGeometryScriptBooleanOperation::Subtract, FGeometryScriptMeshBooleanOptions());
 }

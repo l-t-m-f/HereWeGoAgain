@@ -11,6 +11,9 @@ class ULemmInputConfig;
 class UCameraComponent;
 class USpringArmComponent;
 
+DECLARE_DYNAMIC_MULTICAST_DELEGATE_OneParam(FOnSecondaryMagicCasted, int32, Card);
+DECLARE_DYNAMIC_MULTICAST_DELEGATE_OneParam(FOnSecondaryMagicPicked, int32, Card);
+
 UCLASS()
 class ALemmPlayerAvatar : public ACharacter
 {
@@ -36,6 +39,12 @@ class ALemmPlayerAvatar : public ACharacter
 
 	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, meta = (AllowPrivateAccess = true))
 	FLemmSpeedBuffHeadFragment ActiveBuff;
+
+	UPROPERTY(BlueprintAssignable, Category = "Events", meta = (AllowPrivateAccess = true))
+	FOnSecondaryMagicCasted OnSecondaryMagicCasted;
+
+	UPROPERTY(BlueprintAssignable, Category = "Events", meta = (AllowPrivateAccess = true))
+	FOnSecondaryMagicPicked OnSecondaryMagicPicked;
 
 public:
 	ALemmPlayerAvatar();
@@ -69,7 +78,7 @@ public:
 private:
 	static FORCEINLINE float   GetDefaultMaxFlySpeed() { return 599.3454f; }
 	static FORCEINLINE float   GetBuffedMaxFlySpeed() { return 869.2134f; }
-	static FORCEINLINE float   GetDefaultBrakingDecelerationFlying() { return 34.9957f; }
+	static FORCEINLINE float   GetDefaultBrakingDecelerationFlying() { return 114.9957f; }
 	static FORCEINLINE FVector GetStillSocketOffset() { return FVector(0.f, 32.9984f, 49.0014f); }
 	static FORCEINLINE FVector GetMovementSocketOffset() { return FVector::ZeroVector; }
 	static FORCEINLINE float   GetStillFieldOfView() { return 104.9947f; }

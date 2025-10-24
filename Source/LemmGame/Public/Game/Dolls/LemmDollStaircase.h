@@ -1,4 +1,5 @@
 ﻿#pragma once
+#include "Game/Destruction/LemmDestructible.h"
 
 #include "LemmDollStaircase.generated.h"
 
@@ -6,7 +7,7 @@ class UArrowComponent;
 class UBoxComponent;
 
 UCLASS()
-class ALemmDollStaircase : public AActor
+class ALemmDollStaircase : public AActor, public ILemmDestructible
 {
 	GENERATED_BODY()
 
@@ -27,7 +28,7 @@ class ALemmDollStaircase : public AActor
 public:
 	ALemmDollStaircase();
 
-	void		 BuildStep();
+	bool		 BuildStep();
 
 	static FName BoxName;
 	static FName InstancedStaticMeshName;
@@ -36,4 +37,7 @@ public:
 #endif
 
 	static const TCHAR* StaircaseMeshRef;
+
+
+	virtual void ApplyDestructionAtLocation_Implementation(FVector Location) override;
 };

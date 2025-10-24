@@ -35,6 +35,7 @@ public:
 	void											TryCastMagic(bool bSecondary);
 	void											IncrementSecondaryMagic();
 	void											DecrementSecondaryMagic();
+	int32											GetSecondaryMagicIndex() const;
 
 protected:
 	bool CanCastMagic(const bool bSecondary) const;
@@ -43,9 +44,9 @@ protected:
 	void K2_DoCastMagicBlueprintDecorativeEffect(TSubclassOf<ULemmMagicSpellBase> SpellClass);
 
 	UFUNCTION(BlueprintCallable)
-	void			   CastMagic(TSubclassOf<ULemmMagicSpellBase> SpellClass);
+	void		CastMagic(TSubclassOf<ULemmMagicSpellBase> SpellClass);
 
 	FORCEINLINE TSubclassOf<ULemmMagicSpellBase> GetPrimaryMagic() const { return ULemmMagicSpellPrimary::StaticClass(); }
-	
+
 	FORCEINLINE TSubclassOf<ULemmMagicSpellBase> GetSecondaryMagic() const { return SpellBar[SecondaryMagic]; }
 };

@@ -45,10 +45,22 @@ ALemmDollStaircase::ALemmDollStaircase()
 	InstancedStaticMeshComponent->SetupAttachment(GetRootComponent());
 }
 
-void ALemmDollStaircase::BuildStep()
+bool ALemmDollStaircase::BuildStep()
 {
 	FTransform StepTransform = FTransform(FVector(32.f * StepCount, 0.f, 13.f * StepCount) + FVector(0.f, 0.f, -88.f));
 	StepTransform.SetRotation(FRotator(0.f, 90.f, 0.f).Quaternion());
 	InstancedStaticMeshComponent->AddInstance(StepTransform);
 	StepCount++;
+	if (StepCount > 40)
+	{
+		return false;
+	}
+	return true;
+}
+
+void ALemmDollStaircase::ApplyDestructionAtLocation_Implementation(FVector Location)
+{
+	ILemmDestructible::ApplyDestructionAtLocation_Implementation(Location);
+	TArray<int32> Instances = InstancedStaticMeshComponent->GetInstancesOverlappingSphere(Location, 150.f);
+	InstancedStaticMeshComponent->RemoveInstances(Instances);
 }

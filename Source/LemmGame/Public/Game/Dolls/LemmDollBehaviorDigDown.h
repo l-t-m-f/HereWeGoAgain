@@ -1,10 +1,10 @@
 ﻿#pragma once
 #include "Game/Dolls/LemmDollBehaviorBase.h"
 
-#include "LemmDollBehaviorDig.generated.h"
+#include "LemmDollBehaviorDigDown.generated.h"
 
 UCLASS()
-class ULemmDollBehaviorDig : public ULemmDollBehaviorBase
+class ULemmDollBehaviorDigDown : public ULemmDollBehaviorBase
 {
 	GENERATED_BODY()
 
@@ -19,7 +19,7 @@ class ULemmDollBehaviorDig : public ULemmDollBehaviorBase
 	
 	
 public:
-	ULemmDollBehaviorDig();
+	ULemmDollBehaviorDigDown();
 
 	virtual void UnregisterBehavior() override;
 	virtual void RegisterBehavior(ALemmCharacterDoll* InDoll) override;
